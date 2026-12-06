@@ -115,14 +115,14 @@
     let pts = null;
     if (CB.state.mapPts) {
       const rows = CB.filt(C.rows, p).filter((x) => x.lon != null && x.lat != null);
-      const rs = d3.scaleSqrt().domain([0, d3.max(rows, (x) => x.mat_2025) || 1]).range([1.6, 11]);
-      pts = root.append('g').selectAll('circle').data(rows.sort((a, b) => b.mat_2025 - a.mat_2025)).join('circle')
-        .attr('class', (x) => 'pt' + (p.col === x.codigo ? ' sel' : '')).attr('cx', (x) => proj([x.lon, x.lat])[0]).attr('cy', (x) => proj([x.lon, x.lat])[1]).attr('r', (x) => rs(x.mat_2025 || 0))
-        .style('fill', (x) => CB.rcol(x.nivel_riesgo)).style('fill-opacity', 0.85)
-        .on('mousemove', (ev, x) => CB.showTip(el, tip, ev, [x.nombre, `${x.localidad} · estrato ${x.estrato}`, `Matrícula 2025: ${CB.n(x.mat_2025)} (${CB.spct(x.var_2a)} en 2 años)`, `Prob. de cierre 2025-30: ${CB.pct(x.p_acum)} · ${x.nivel_riesgo}`, `Área del lote: ${x.area_lote ? CB.n(x.area_lote) + ' m²' : 'sin dato'}`, 'Clic para ver la ficha']))
+      const rs = CB.rArea;
+      pts = root.append('g').selectAll('circle').data(rows.sort((a, b) => (b.area_lote || 0) - (a.area_lote || 0))).join('circle')
+        .attr('class', (x) => 'pt' + (p.col === x.codigo ? ' sel' : '')).attr('cx', (x) => proj([x.lon, x.lat])[0]).attr('cy', (x) => proj([x.lon, x.lat])[1]).attr('r', (x) => rs(x.area_lote))
+        .style('fill', (x) => CB.rcol(x.nivel_riesgo)).style('fill-opacity', (x) => (x.area_lote ? 0.85 : 0.3))
+        .on('mousemove', (ev, x) => CB.showTip(el, tip, ev, [x.nombre, `${x.localidad} · estrato ${x.estrato}`, `Matrícula 2025: ${CB.n(x.mat_2025)} (${CB.spct(x.var_2a)} en 2 años)`, `Área del lote: ${x.area_lote ? CB.n(x.area_lote) + ' m²' : 'sin dato'}`, `Alerta ${x.nivel_riesgo.toLowerCase()} · ${x.motivo_alerta}`, `Caída desde el pico: ${CB.spct(x.caida_pico)} · tendencia ${CB.spct(x.tend_anual)}/año`, `Prob. de cierre 2025-30 (modelo): ${CB.pct(x.p_acum)}`, 'Clic para ver la ficha']))
         .on('mouseleave', () => CB.hideTip(tip))
         .on('click', (ev, x) => { ev.stopPropagation(); CB.verFicha(x.codigo); });
-      pts.each(function (x) { this.__r = rs(x.mat_2025 || 0); });
+      pts.each(function (x) { this.__r = rs(x.area_lote); });
     }
     const labs = root.append('g');
     fc.features.filter((f) => f.properties.localidad !== 'Sumapaz').forEach((f) => { const c = path.centroid(f); if (!isNaN(c[0])) labs.append('text').attr('class', 'ml').attr('x', c[0]).attr('y', c[1]).attr('text-anchor', 'middle').text(f.properties.localidad); });
@@ -146,7 +146,12 @@
     const lg = document.createElement('div'); lg.className = 'cb-legend'; lg.style.padding = '0 10px 10px';
     const add = (c, t2) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = c; s.append(i, document.createTextNode(t2)); lg.appendChild(s); };
     add(div ? 'var(--color-bad)' : CB.c(0), `Localidad: ${meta.lab} (más intenso = ${div ? 'mayor cambio' : 'mayor'}: ${meta.fmt(ext[0])} a ${meta.fmt(ext[1])})`);
-    if (CB.state.mapPts) CB.NIV.forEach((n) => add(CB.rcol(n), `Riesgo ${n.toLowerCase()}`));
+    if (CB.state.mapPts) {
+      CB.NIV.forEach((n) => add(CB.rcol(n), `Alerta ${n.toLowerCase()}`));
+      const sz = document.createElement('span'); sz.style.display = 'flex'; sz.style.flexWrap = 'wrap'; sz.style.alignItems = 'center'; sz.style.gap = '6px 12px'; sz.style.flexBasis = '100%'; sz.append(document.createTextNode('Tamaño = área del lote:'));
+      [200, 2000, 20000, 200000].forEach((a) => { const r = CB.rArea(a); const sv = d3.create('svg').attr('width', 2 * r + 2).attr('height', 2 * r + 2).style('vertical-align', 'middle'); sv.append('circle').attr('cx', r + 1).attr('cy', r + 1).attr('r', r).style('fill', 'none').style('stroke', 'var(--color-fg-muted)'); const it = document.createElement('span'); it.style.whiteSpace = 'nowrap'; it.style.display = 'inline-flex'; it.style.alignItems = 'center'; it.style.gap = '4px'; it.append(sv.node(), document.createTextNode(CB.n(a) + ' m²')); sz.appendChild(it); });
+      sz.append(document.createTextNode('· tenue = sin dato')); lg.appendChild(sz);
+    }
     el.appendChild(lg);
   });
 
@@ -192,9 +197,12 @@
   });
   dash.draw('t_caidas', (tb) => {
     const c = CB.get('colegios'); tb.replaceChildren(); if (c.st !== 'ok') return;
-    CB.filt(c.rows, CB.p()).filter((x) => x.mat_2023 >= 100 && x.var_2a != null).sort((a, b) => a.var_2a - b.var_2a).slice(0, 15).forEach((x) => {
+    CB.filt(c.rows, CB.p()).filter((x) => x.mat_2025 >= 100 && x.caida_pico != null).sort((a, b) => a.caida_pico - b.caida_pico).slice(0, 40).forEach((x) => {
       const tr = document.createElement('tr'); tr.dataset.key = x.codigo;
-      CB.td(tr, x.nombre); CB.td(tr, x.localidad); CB.td(tr, CB.n(x.mat_2023), 1); CB.td(tr, CB.n(x.mat_2025), 1); CB.td(tr, CB.spct(x.var_2a), 1, 'cb-bad');
+      const pico = Math.max(...Array.from({ length: 11 }, (_, k) => x['mat_' + (2015 + k)] || 0));
+      CB.td(tr, x.nombre); CB.td(tr, x.localidad); CB.td(tr, CB.n(pico), 1); CB.td(tr, CB.n(x.mat_2025), 1); CB.td(tr, CB.spct(x.caida_pico), 1, 'cb-bad');
+      CB.td(tr, CB.spct(x.tend_anual), 1, x.tend_anual < 0 ? 'cb-bad' : null); CB.td(tr, x.anios_caida == null ? '—' : `${x.anios_caida} de 5`, 1);
+      const ac = CB.td(tr, ''); const pill = document.createElement('span'); pill.className = 'cb-pill'; pill.textContent = x.nivel_riesgo; pill.title = x.motivo_alerta; pill.style.background = `color-mix(in srgb, ${CB.rcol(x.nivel_riesgo)} 28%, transparent)`; ac.appendChild(pill);
       tr.onclick = () => CB.verFicha(x.codigo); tb.appendChild(tr);
     });
   });

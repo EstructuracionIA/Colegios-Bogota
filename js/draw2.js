@@ -130,14 +130,20 @@
     const top = document.createElement('div'); top.className = 'top';
     const tl = document.createElement('div'); tl.append(mk('h3', x.nombre, 'nombre'), mk('p', `Código DANE ${x.codigo} · ${x.localidad} · estrato ${x.estrato}`));
     tl.lastChild.className = 'cb-note';
-    const pill = document.createElement('span'); pill.className = 'cb-pill'; pill.textContent = `Riesgo ${x.nivel_riesgo.toLowerCase()} · ${x.anio_cierre === 'Sigue abierto' ? 'sigue abierto a 2030' : 'cierre proyectado ' + x.anio_cierre}`; pill.style.background = `color-mix(in srgb, ${CB.rcol(x.nivel_riesgo)} 30%, transparent)`; pill.style.fontSize = '13px'; pill.style.padding = '4px 12px';
+    const pill = document.createElement('span'); pill.className = 'cb-pill'; pill.textContent = `Alerta ${x.nivel_riesgo.toLowerCase()} · ${x.anio_cierre === 'Sigue abierto' ? 'sigue abierto a 2030' : 'cierre proyectado ' + x.anio_cierre}`; pill.style.background = `color-mix(in srgb, ${CB.rcol(x.nivel_riesgo)} 30%, transparent)`; pill.style.fontSize = '13px'; pill.style.padding = '4px 12px';
     top.append(tl, pill); el.appendChild(top);
     if (x.alerta) { const a = document.createElement('p'); a.className = 'cb-note cb-warn'; a.textContent = '⚠ ' + x.alerta; el.appendChild(a); }
     const dl = document.createElement('dl'); dl.className = 'cb-dl';
     const item = (k, v, field) => { const d = document.createElement('div'); const dt = document.createElement('dt'); dt.textContent = k; const dd = mk('dd', v, field); d.append(dt, dd); dl.appendChild(d); };
     item('Matrícula 2025', CB.n(x.mat_2025), 'mat_2025');
     item('Variación 2 años', CB.spct(x.var_2a), 'var_2a');
-    item('Prob. de cierre 2025-2030', CB.pct(x.p_acum), 'p_acum');
+    item('Caída desde el pico (2015-2025)', CB.spct(x.caida_pico), 'caida_pico');
+    item('Tendencia anual 2020-2025', CB.spct(x.tend_anual) + ' por año', 'tend_anual');
+    item('Años con caída 2020-2025', x.anios_caida == null ? '—' : `${x.anios_caida} de 5`, 'anios_caida');
+    item('Motivo de la alerta', x.motivo_alerta, 'motivo_alerta');
+    item('Nivel por caída sostenida', x.nivel_tend, 'nivel_tend');
+    item('Nivel por probabilidad de cierre', x.nivel_prob, 'nivel_prob');
+    item('Prob. de cierre 2025-2030 (modelo)', CB.pct(x.p_acum), 'p_acum');
     item('Orden de riesgo', `${CB.n(x.orden_riesgo)} de 1.393`, 'orden_riesgo');
     item('Matrícula esperada 2030', CB.n(x.proy_2030), 'proy_2030');
     item('Tamaño · variación (modelo)', `${x.banda_tamano} · ${x.banda_var}`);

@@ -50,7 +50,9 @@
   CB.ambito = (p) => p.loc ? p.loc : 'Bogotá';
 
   // ---------- colores ----------
-  CB.rcol = (n) => ({ 'Muy alto': 'var(--cds-chart-status-critical)', Alto: 'var(--color-warn)', Medio: 'color-mix(in srgb, var(--color-warn) 45%, var(--color-panel))', Bajo: 'var(--color-ok)' })[n] || 'var(--cds-chart-muted)';
+  CB.rcol = (n) => ({ 'Muy alto': 'var(--cds-chart-status-critical)', Alto: 'var(--color-warn)', Medio: 'var(--c-medio)', Bajo: 'var(--color-ok)' })[n] || 'var(--cds-chart-muted)';
+  // Radio del círculo según el área del lote (escala logarítmica: 100 m² a 100.000 m²)
+  CB.rArea = (a) => (a == null || isNaN(a) || a <= 0 ? 2.2 : d3.scaleLog().domain([100, 100000]).range([2, 14]).clamp(true)(a));
   CB.c = (i) => (dash.colors && dash.colors[i % dash.colors.length]) || 'var(--color-fg)';
 
   // ---------- auxiliares de dibujo ----------
