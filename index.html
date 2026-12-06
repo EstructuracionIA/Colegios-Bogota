@@ -144,6 +144,20 @@
             <tbody data-draw="t_cierres"></tbody>
           </table></div>
         </div>
+      
+        <div class="cb-card" id="c-cerrados">
+          <h3>Colegios que cerraron 2015-2024 (observado)</h3>
+          <p class="cb-cap">Colegios privados que dejaron de reportar matrícula al MEN. Año de cierre = último año con estudiantes. Se filtra con la localidad elegida arriba. Hay 240 sin localidad porque no tienen ubicación en las fuentes; aparecen con "Todas las localidades".</p>
+          <div class="cb-row">
+            <div class="cb-tabs" role="group" aria-label="Año de cierre"><button type="button" class="cb-btn is-on" data-anio-c="">Todos</button><button type="button" class="cb-btn" data-anio-c="2015">2015</button><button type="button" class="cb-btn" data-anio-c="2016">2016</button><button type="button" class="cb-btn" data-anio-c="2017">2017</button><button type="button" class="cb-btn" data-anio-c="2018">2018</button><button type="button" class="cb-btn" data-anio-c="2019">2019</button><button type="button" class="cb-btn" data-anio-c="2020">2020</button><button type="button" class="cb-btn" data-anio-c="2021">2021</button><button type="button" class="cb-btn" data-anio-c="2022">2022</button><button type="button" class="cb-btn" data-anio-c="2023">2023</button><button type="button" class="cb-btn" data-anio-c="2024">2024</button></div>
+            <input type="search" class="cb-in" id="q-cerrados" placeholder="Buscar colegio, código o barrio…" aria-label="Buscar colegio cerrado">
+          </div>
+          <p class="cb-note" data-draw="n_cerrados">—</p>
+          <div class="cb-tblwrap"><table class="cb-tbl" data-source="cerrados" data-row-key="codigo">
+            <thead><tr><th data-field="nombre">Colegio</th><th data-field="localidad">Localidad</th><th class="n" data-field="anio_cierre">Año de cierre</th><th class="n" data-field="mat_ultimo">Estudiantes último año</th><th class="n" data-field="pico">Máximo (año)</th><th class="n" data-field="caida_pico">Caída desde el máximo</th><th data-field="direccion">Dirección (MEN)</th><th data-field="nota">Nota</th></tr></thead>
+            <tbody data-draw="t_cerrados"></tbody>
+          </table></div>
+        </div>
       </section>
 
       <section class="cb-sec" id="lote" hidden>

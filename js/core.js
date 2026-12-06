@@ -19,7 +19,7 @@
   };
 
   // ---------- conversión (las celdas de un CSV llegan como texto) ----------
-  const TXT = new Set(['codigo', 'nombre', 'localidad', 'upz', 'estrato', 'calendario', 'jornadas', 'niveles', 'banda_tamano', 'banda_var', 'nivel_riesgo', 'anio_cierre', 'alerta', 'banda_area', 'confianza_lote', 'lote_catastral', 'obs_lote', 'pension_2024', 'cert_calidad_2024', 'en_censo_2025']);
+  const TXT = new Set(['codigo', 'nombre', 'localidad', 'upz', 'estrato', 'calendario', 'jornadas', 'niveles', 'banda_tamano', 'banda_var', 'nivel_riesgo', 'anio_cierre', 'alerta', 'banda_area', 'confianza_lote', 'lote_catastral', 'obs_lote', 'pension_2024', 'cert_calidad_2024', 'en_censo_2025', 'direccion', 'barrio', 'nota', 'motivo_alerta', 'nivel_prob', 'nivel_tend']);
   const cache = new WeakMap();
   CB.rows = (raw, textCols) => {
     if (!Array.isArray(raw)) return [];

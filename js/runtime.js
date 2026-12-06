@@ -1,6 +1,6 @@
 /* Mini-runtime "dash" para la versión pública: reemplaza al que Claude provee dentro del artefacto.
    Expone la misma API (dash.calc, dash.data, dash.draw, dash.params, dash.setParams, ...) que usan core/calcs/draw1/draw2. */
-const FILES={colegios:['datos/colegios.csv','csv'],historico_localidad:['datos/historico_localidad.csv','csv'],censo2025:['datos/censo2025.csv','csv'],censo_preguntas:['datos/censo_preguntas.json','json'],localidades:['datos/localidades.json','json']};
+const FILES={colegios:['datos/colegios.csv','csv'],historico_localidad:['datos/historico_localidad.csv','csv'],censo2025:['datos/censo2025.csv','csv'],censo_preguntas:['datos/censo_preguntas.json','json'],localidades:['datos/localidades.json','json'],cerrados:['datos/cerrados.csv','csv']};
 const raw={},calcs={},draws={},onds=[];let params={loc:'',est:'',rie:'',tam:'',col:''};window.ERR=[];
 function data(id){ if(calcs[id]){const c=calcs[id];const ins=c.inputs.map(i=>data(i));if(ins.some(x=>x.status!=='ok'))return{status:'loading',data:null};try{return{status:'ok',data:c.fn(...ins.map(x=>x.data))}}catch(e){ERR.push('calc '+id+': '+e.stack);return{status:'error',data:null}}}
  return raw[id]?{status:'ok',data:raw[id]}:{status:'loading',data:[]};}

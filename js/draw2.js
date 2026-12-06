@@ -220,3 +220,35 @@
     CB.hbars(el, rs.map((x) => ({ label: x.opcion, value: x.pct || 0, text: `${CB.pct(x.pct, 0)} (${CB.n(x.instituciones)})`, color: single ? CB.c(1) : CB.c(0) })), { max: q === 'asoc_cual' ? undefined : 1 });
   });
 })();
+
+// ---------- colegios cerrados 2015-2024 ----------
+(() => {
+  let anioC = '';
+  const lista = () => {
+    const c = CB.get('cerrados'); if (c.st !== 'ok') return null; const p = CB.p();
+    const q = ((document.getElementById('q-cerrados') || {}).value || '').trim().toUpperCase();
+    return c.rows.filter((x) => (!p.loc || x.localidad === p.loc) && (!anioC || String(x.anio_cierre) === anioC) &&
+      (!q || (x.nombre + ' ' + x.codigo + ' ' + (x.barrio || '') + ' ' + (x.direccion || '')).toUpperCase().includes(q)));
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('#c-cerrados [data-anio-c]'); if (!b) return;
+    anioC = b.dataset.anioC; document.querySelectorAll('#c-cerrados [data-anio-c]').forEach((x) => x.classList.toggle('is-on', x === b));
+    dash.draw('t_cerrados'); dash.draw('n_cerrados');
+  });
+  document.addEventListener('input', (e) => { if (e.target.id === 'q-cerrados') { dash.draw('t_cerrados'); dash.draw('n_cerrados'); } });
+  dash.draw('n_cerrados', (el) => {
+    const r = lista(); if (!r) return; const p = CB.p();
+    const def = r.filter((x) => !String(x.nota || '').startsWith('Reapareció')).length;
+    el.textContent = `${CB.n(r.length)} cierres${anioC ? ' en ' + anioC : ' entre 2015 y 2024'}${p.loc ? ' en ' + p.loc : ' en Bogotá'} (${CB.n(def)} definitivos) · ${CB.n(r.reduce((s, x) => s + (x.mat_ultimo || 0), 0))} estudiantes en su último año.`;
+  });
+  dash.draw('t_cerrados', (tb) => {
+    const r = lista(); tb.replaceChildren(); if (!r) return;
+    r.sort((a, b) => (b.anio_cierre - a.anio_cierre) || (b.mat_ultimo - a.mat_ultimo)).slice(0, 700).forEach((x) => {
+      const tr = document.createElement('tr');
+      CB.td(tr, x.nombre); CB.td(tr, x.localidad); CB.td(tr, String(x.anio_cierre), 1); CB.td(tr, CB.n(x.mat_ultimo), 1);
+      CB.td(tr, `${CB.n(x.pico)} (${x.anio_pico})`, 1); CB.td(tr, x.caida_pico == null ? '—' : CB.spct(x.caida_pico), 1, x.caida_pico < 0 ? 'cb-bad' : null);
+      CB.td(tr, [x.direccion, x.barrio].filter(Boolean).join(' · ') || '—'); CB.td(tr, x.nota ? '⚠ ' + x.nota : '');
+      tb.appendChild(tr);
+    });
+  });
+})();
