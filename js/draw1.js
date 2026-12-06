@@ -117,12 +117,12 @@
       const rows = CB.filt(C.rows, p).filter((x) => x.lon != null && x.lat != null);
       const rs = CB.rArea;
       pts = root.append('g').selectAll('circle').data(rows.sort((a, b) => (b.area_lote || 0) - (a.area_lote || 0))).join('circle')
-        .attr('class', (x) => 'pt' + (p.col === x.codigo ? ' sel' : '')).attr('cx', (x) => proj([x.lon, x.lat])[0]).attr('cy', (x) => proj([x.lon, x.lat])[1]).attr('r', (x) => rs(x.area_lote))
+        .attr('class', (x) => 'pt' + (p.col === x.codigo ? ' sel' : '')).attr('cx', (x) => proj([x.lon, x.lat])[0]).attr('cy', (x) => proj([x.lon, x.lat])[1]).attr('r', (x) => rs(x.lote_institucional ? 20000 : x.area_lote)).style('stroke-dasharray', (x) => (x.lote_institucional ? '2 2' : null)).style('stroke', (x) => (x.lote_institucional ? 'var(--color-fg)' : null))
         .style('fill', (x) => CB.rcol(x.nivel_riesgo)).style('fill-opacity', 0.85)
-        .on('mousemove', (ev, x) => CB.showTip(el, tip, ev, [x.nombre, `${x.localidad} · estrato ${x.estrato}`, `Matrícula 2025: ${CB.n(x.mat_2025)} (${CB.spct(x.var_2a)} en 2 años)`, `Área del lote: ${CB.n(x.area_lote)} m²`, `Alerta ${x.nivel_riesgo.toLowerCase()} · ${x.motivo_alerta}`, `Caída desde el pico: ${CB.spct(x.caida_pico)} · tendencia ${CB.spct(x.tend_anual)}/año`, `Prob. de cierre 2025-30 (modelo): ${CB.pct(x.p_acum)}`, 'Clic para ver la ficha']))
+        .on('mousemove', (ev, x) => CB.showTip(el, tip, ev, [x.nombre, `${x.localidad} · estrato ${x.estrato}`, `Matrícula 2025: ${CB.n(x.mat_2025)} (${CB.spct(x.var_2a)} en 2 años)`, `Área del lote: ${CB.n(x.area_lote)} m²${x.lote_institucional ? ' (lote institucional compartido)' : ''}`, `Alerta ${x.nivel_riesgo.toLowerCase()} · ${x.motivo_alerta}`, `Caída desde el pico: ${CB.spct(x.caida_pico)} · tendencia ${CB.spct(x.tend_anual)}/año`, `Prob. de cierre 2025-30 (modelo): ${CB.pct(x.p_acum)}`, 'Clic para ver la ficha']))
         .on('mouseleave', () => CB.hideTip(tip))
         .on('click', (ev, x) => { ev.stopPropagation(); CB.verFicha(x.codigo); });
-      pts.each(function (x) { this.__r = rs(x.area_lote); });
+      pts.each(function (x) { this.__r = rs(x.lote_institucional ? 20000 : x.area_lote); });
     }
     const labs = root.append('g');
     fc.features.filter((f) => f.properties.localidad !== 'Sumapaz').forEach((f) => { const c = path.centroid(f); if (!isNaN(c[0])) labs.append('text').attr('class', 'ml').attr('x', c[0]).attr('y', c[1]).attr('text-anchor', 'middle').text(f.properties.localidad); });
