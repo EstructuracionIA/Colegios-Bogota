@@ -1,10 +1,33 @@
-/* Variables de tema que en Claude provee el visor; aquí se definen para la versión pública. */
-:root{--color-fg:#1a1a1a;--color-fg-muted:#5f6368;--color-bg:#fff;--color-panel:#fafafa;--color-border-line:#e5e5e5;--color-ok:#2e7d32;--color-warn:#e08a00;--color-bad:#c62828;
---font-anthropic-sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;--font-anthropic-serif:Georgia,serif;--cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:15px;--cds-font-size-title:26px;--cds-font-weight-medium:600;
---cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:12px;--cds-chart-muted:#bbb;--cds-chart-status-critical:#c62828;--cds-chart-grid:#eee;--cds-chart-axis:#ccc;
---cds-text-secondary:#666;--cds-surface-popover:#fff;--cds-border:#ddd;--cds-shadow-popover:0 2px 8px rgba(0,0,0,.15)}
-html,body{margin:0;background:#fff;color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+/* Tema de la marca. Verde #89C22E (Pantone 376 C) y gris (Pantone 425 C #45404A, aclarado para texto y series).
+   Modo claro por defecto; modo oscuro con html[data-theme="dark"]. Para cambiar colores, edita solo este archivo. */
+:root{
+  --verde:#89C22E; --verde-fuerte:#5E8F12; --gris-marca:#45404A; --gris:#7A767E; --gris-claro:#B9B7BB;
+  --color-fg:#2F2B33; --color-fg-muted:#6B676F; --color-bg:#FFFFFF; --color-panel:#F5F5F6; --color-border-line:#E1E0E3;
+  --color-ok:#6AA11B; --color-warn:#D98A00; --color-bad:#C62828;
+  --on-accent:#26222B; --c1:#7A767E; --c2:#89C22E; --c3:#45404A; --c4:#D98A00;
+  --cds-chart-muted:#C4C2C7; --cds-chart-status-critical:#C62828; --cds-chart-grid:#ECEBED; --cds-chart-axis:#CFCDD1;
+  --cds-text-secondary:#6B676F; --cds-surface-popover:#FFFFFF; --cds-border:#D9D8DB; --cds-shadow-popover:0 2px 8px rgba(0,0,0,.15);
+  --font-anthropic-sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; --font-anthropic-serif:Georgia,serif;
+  --cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:15px;--cds-font-size-title:26px;--cds-font-weight-medium:600;
+  --cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:12px;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --color-fg:#ECEBEE; --color-fg-muted:#A9A5AE; --color-bg:#1C1A20; --color-panel:#26232B; --color-border-line:#3A3641;
+  --color-ok:#89C22E; --color-warn:#F0A830; --color-bad:#F07878;
+  --on-accent:#1C1A20; --c1:#A9A5AE; --c2:#89C22E; --c3:#D3D1D6; --c4:#F0A830;
+  --cds-chart-muted:#5A5661; --cds-chart-status-critical:#F07878; --cds-chart-grid:#35323B; --cds-chart-axis:#4A4651;
+  --cds-text-secondary:#A9A5AE; --cds-surface-popover:#2E2A35; --cds-border:#47424F; --cds-shadow-popover:0 2px 10px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
 body{padding:16px;max-width:1440px;margin:0 auto}
-.dash-skeleton{background:#eee;border-radius:4px;color:transparent}
-.dash-select{font:inherit;padding:6px 8px;border:1px solid var(--cds-border);border-radius:8px;background:#fff}
-#cargando{padding:40px;text-align:center;color:#666}
+.dash-skeleton{background:var(--cds-chart-grid);border-radius:4px;color:transparent}
+.dash-select{font:inherit;padding:6px 8px;border:1px solid var(--cds-border);border-radius:8px;background:var(--color-bg);color:var(--color-fg)}
+#cargando{padding:40px;text-align:center;color:var(--color-fg-muted)}
+.cb-theme{appearance:none;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);border-radius:999px;padding:7px 14px;font:inherit;font-size:var(--cds-font-size-caption);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.cb-theme:hover{border-color:var(--verde)}
+.cb-theme svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cb-theme .sun{display:none}
+html[data-theme="dark"] .cb-theme .sun{display:inline}
+html[data-theme="dark"] .cb-theme .moon{display:none}

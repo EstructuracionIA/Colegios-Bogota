@@ -6,7 +6,7 @@ function data(id){ if(calcs[id]){const c=calcs[id];const ins=c.inputs.map(i=>dat
  return raw[id]?{status:'ok',data:raw[id]}:{status:'loading',data:[]};}
 function visible(el){for(let e=el;e;e=e.parentElement){if(e.hidden)return false}return true}
 function runAll(){onds.forEach(f=>{try{f()}catch(e){ERR.push('onData '+e.stack)}});for(const n in draws){document.querySelectorAll(`[data-draw="${n}"]`).forEach(el=>{if(!visible(el))return;try{draws[n](el)}catch(e){ERR.push('draw '+n+': '+e.stack)}})}}
-window.dash={colors:['#1f6feb','#8957e5','#2da44e','#d29922'],calc:(id,o)=>calcs[id]=o,data,
+window.dash={colors:['var(--c1)','var(--c2)','var(--c3)','var(--c4)'],calc:(id,o)=>calcs[id]=o,data,
  draw:(n,f)=>{if(f){draws[n]=f}else{document.querySelectorAll(`[data-draw="${n}"]`).forEach(el=>{if(visible(el))try{draws[n](el)}catch(e){ERR.push('draw '+n+': '+e.stack)}})}},
  onData:f=>onds.push(f),params:()=>({...params}),setParams:o=>{for(const k in o)params[k]=o[k]==null?'':o[k];setTimeout(runAll,0)},resetParams:()=>{},setLink:()=>{},refresh:()=>{}};
 window.addEventListener('error',e=>ERR.push('win '+e.message));
