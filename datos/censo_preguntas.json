@@ -1,0 +1,745 @@
+{
+"grados": [
+"Prejardín",
+"Jardín",
+"Transición",
+"Grado 1",
+"Grado 2",
+"Grado 3",
+"Grado 4",
+"Grado 5",
+"Grado 6",
+"Grado 7",
+"Grado 8",
+"Grado 9",
+"Grado 10",
+"Grado 11",
+"CLEI 1",
+"CLEI 2",
+"CLEI 3",
+"CLEI 4",
+"CLEI 5",
+"CLEI 6"
+],
+"preguntas": [
+{
+"seccion": "oferta",
+"id": "grados",
+"titulo": "Grados que ofrecen las instituciones",
+"tipo": "multi",
+"opciones": [
+{
+"col": "grados_0",
+"label": "pre jardin"
+},
+{
+"col": "grados_1",
+"label": "jardin"
+},
+{
+"col": "grados_2",
+"label": "transicion"
+},
+{
+"col": "grados_3",
+"label": "primaria Grado 1°"
+},
+{
+"col": "grados_4",
+"label": "primaria Grado 2°"
+},
+{
+"col": "grados_5",
+"label": "primaria Grado 3°"
+},
+{
+"col": "grados_6",
+"label": "primaria Grado 4°"
+},
+{
+"col": "grados_7",
+"label": "primaria Grado 5°"
+},
+{
+"col": "grados_8",
+"label": "secundaria Grado 6°"
+},
+{
+"col": "grados_9",
+"label": "secundaria Grado 7°"
+},
+{
+"col": "grados_10",
+"label": "secundaria Grado 8°"
+},
+{
+"col": "grados_11",
+"label": "secundaria Grado 9°"
+},
+{
+"col": "grados_12",
+"label": "media Grado 10°"
+},
+{
+"col": "grados_13",
+"label": "media Grado 11°"
+},
+{
+"col": "grados_14",
+"label": "CLEI 1 (equivalente a grados 1° 2° y 3°)"
+},
+{
+"col": "grados_15",
+"label": "CLEI 2 (equivalente a grados 4° y 5° )"
+},
+{
+"col": "grados_16",
+"label": "CLEI 3 (equivalente a grados 6° y 7°)"
+},
+{
+"col": "grados_17",
+"label": "CLEI 4 (equivalente a grados 8° y 9°)"
+},
+{
+"col": "grados_18",
+"label": "CLEI 5 (equivalente a grado 10°)"
+},
+{
+"col": "grados_19",
+"label": "CLEI 6 (equivalente a grados 11°)"
+}
+]
+},
+{
+"seccion": "oferta",
+"id": "idiomas",
+"titulo": "Idiomas que enseñan (además del español)",
+"tipo": "multi",
+"opciones": [
+{
+"col": "idiomas_0",
+"label": "Inglés"
+},
+{
+"col": "idiomas_1",
+"label": "Francés"
+},
+{
+"col": "idiomas_2",
+"label": "Alemán"
+},
+{
+"col": "idiomas_3",
+"label": "Italiano"
+},
+{
+"col": "idiomas_4",
+"label": "Ninguno"
+},
+{
+"col": "idiomas_5",
+"label": "Otro"
+}
+]
+},
+{
+"seccion": "oferta",
+"id": "asoc",
+"titulo": "Pertenecen a una asociación de colegios privados",
+"tipo": "single",
+"opciones": null
+},
+{
+"seccion": "oferta",
+"id": "asoc_cual",
+"titulo": "Asociación a la que pertenecen",
+"tipo": "single",
+"opciones": null
+},
+{
+"seccion": "oferta",
+"id": "catedras",
+"titulo": "Cátedras de política pública incorporadas en el PEI",
+"tipo": "multi",
+"opciones": [
+{
+"col": "catedras_0",
+"label": "Cátedra de Estudios Afrocolombianos"
+},
+{
+"col": "catedras_1",
+"label": "Cátedra de la Paz"
+},
+{
+"col": "catedras_2",
+"label": "Cátedra de Derechos Humanos y Constitución"
+},
+{
+"col": "catedras_3",
+"label": "Cátedra de Historia de Colombia"
+},
+{
+"col": "catedras_4",
+"label": "Cátedra de Educación Ambiental"
+},
+{
+"col": "catedras_5",
+"label": "¿Cuáles de las siguientes cátedras o temáticas obligatorias por política pública están desarrolladas en la institución educativa a través del Proyecto Educativo Institucional (PEI)? [Cátedra de Diversidad Étnica y Cultural (indígena, ROM, raizal, pale"
+},
+{
+"col": "catedras_6",
+"label": "Cátedra de Educación Económica y Emprendimiento"
+},
+{
+"col": "catedras_7",
+"label": "Cátedra de Ética y Valores Humanos"
+},
+{
+"col": "catedras_8",
+"label": "Cátedra de Género / Enfoque de género"
+},
+{
+"col": "catedras_9",
+"label": "¿Cuáles de las siguientes cátedras o temáticas obligatorias por política pública están desarrolladas en la institución educativa a través del Proyecto Educativo Institucional (PEI)? [Cátedra de Educación para la Sexualidad y Construcción de Ciudadanía"
+},
+{
+"col": "catedras_10",
+"label": "Ninguna de las anteriores"
+},
+{
+"col": "catedras_11",
+"label": "Otro"
+}
+]
+},
+{
+"seccion": "comunidad",
+"id": "pension_pi",
+"titulo": "Pensión mensual promedio – Primera infancia",
+"tipo": "single",
+"opciones": null
+},
+{
+"seccion": "comunidad",
+"id": "pension_pri",
+"titulo": "Pensión mensual promedio – Básica primaria",
+"tipo": "single",
+"opciones": null
+},
+{
+"seccion": "comunidad",
+"id": "pension_sec",
+"titulo": "Pensión mensual promedio – Básica secundaria",
+"tipo": "single",
+"opciones": null
+},
+{
+"seccion": "comunidad",
+"id": "pension_med",
+"titulo": "Pensión mensual promedio – Media",
+"tipo": "single",
+"opciones": null
+},
+{
+"seccion": "comunidad",
+"id": "pension_clei",
+"titulo": "Pensión mensual promedio – Jóvenes y adultos (CLEI)",
+"tipo": "single",
+"opciones": null
+},
+{
+"seccion": "infra",
+"id": "dotacion",
+"titulo": "Dotaciones para estudiantes (instituciones que tienen al menos una)",
+"tipo": "count",
+"opciones": [
+{
+"col": "dotacion_0",
+"label": "Computadores"
+},
+{
+"col": "dotacion_1",
+"label": "Tabletas"
+},
+{
+"col": "dotacion_2",
+"label": "Televisores en aula"
+},
+{
+"col": "dotacion_3",
+"label": "Bibliobancos"
+},
+{
+"col": "dotacion_4",
+"label": "Tableros Inteligentes"
+}
+]
+},
+{
+"seccion": "infra",
+"id": "discap",
+"titulo": "Adaptaciones para personas con discapacidad (instituciones que tienen al menos una)",
+"tipo": "count",
+"opciones": [
+{
+"col": "discap_0",
+"label": "Rampas"
+},
+{
+"col": "discap_1",
+"label": "Elevadores"
+},
+{
+"col": "discap_2",
+"label": "Señalética para población con discapacidad"
+},
+{
+"col": "discap_3",
+"label": "Baños para población con discapacidad"
+},
+{
+"col": "discap_4",
+"label": "Software de lectura para discapacidad visual"
+},
+{
+"col": "discap_5",
+"label": "Sistema de ampliación auditiva"
+},
+{
+"col": "discap_6",
+"label": "Material pedagógico en Braille"
+},
+{
+"col": "discap_7",
+"label": "Interprete de lengua de señas"
+},
+{
+"col": "discap_8",
+"label": "Silla oruga"
+},
+{
+"col": "discap_9",
+"label": "Fototerapia"
+},
+{
+"col": "discap_10",
+"label": "Tiflólogo"
+}
+]
+},
+{
+"seccion": "infancia",
+"id": "pi_inclusion",
+"titulo": "Estrategias de inclusión en primera infancia",
+"tipo": "multi",
+"opciones": [
+{
+"col": "pi_inclusion_0",
+"label": "Adaptaciones curriculares según necesidades de aprendizaje"
+},
+{
+"col": "pi_inclusion_1",
+"label": "Uso de materiales pedagógicos inclusivos (multisensoriales, con apoyos visuales, táctiles, auditivos)"
+},
+{
+"col": "pi_inclusion_2",
+"label": "Acompañamiento de profesionales de apoyo (psicología, fonoaudiología, terapia ocupacional, etc)"
+},
+{
+"col": "pi_inclusion_3",
+"label": "Formación docente en educación inclusiva y atención a la diversidad"
+},
+{
+"col": "pi_inclusion_4",
+"label": "Estrategias de trabajo colaborativo con las familias"
+},
+{
+"col": "pi_inclusion_5",
+"label": "Actividades que promueven la convivencia, la empatía y el respeto por las diferencias"
+},
+{
+"col": "pi_inclusion_6",
+"label": "No se cuenta con estrategias específicas"
+},
+{
+"col": "pi_inclusion_7",
+"label": "Otro"
+}
+]
+},
+{
+"seccion": "infancia",
+"id": "pi_valoracion",
+"titulo": "Cómo valoran el desarrollo en primera infancia",
+"tipo": "multi",
+"opciones": [
+{
+"col": "pi_valoracion_0",
+"label": "Instrumento con hitos del desarrollo"
+},
+{
+"col": "pi_valoracion_1",
+"label": "Valoración cualitativa"
+},
+{
+"col": "pi_valoracion_2",
+"label": "Entrega de informes de evaluación"
+},
+{
+"col": "pi_valoracion_3",
+"label": "Valoración cuantitativa"
+},
+{
+"col": "pi_valoracion_4",
+"label": "Cuaderno viajero"
+},
+{
+"col": "pi_valoracion_5",
+"label": "Otro"
+}
+]
+},
+{
+"seccion": "infancia",
+"id": "pi_familias",
+"titulo": "Participación de las familias en primera infancia",
+"tipo": "single",
+"opciones": null
+},
+{
+"seccion": "inclusion",
+"id": "alertas",
+"titulo": "Protocolos del Sistema de Alertas Escolares",
+"tipo": "multi",
+"opciones": [
+{
+"col": "alertas_0",
+"label": "¿Con cuáles de los siguientes protocolos del Sistema de Alertas Escolares cuenta su institución para atender situaciones que afectan la permanencia y el bienestar de los estudiantes?Protocolo para la atención de inasistencia reiterada"
+},
+{
+"col": "alertas_1",
+"label": "¿Con cuáles de los siguientes protocolos del Sistema de Alertas Escolares cuenta su institución para atender situaciones que afectan la permanencia y el bienestar de los estudiantes?Protocolo para el manejo de bajo rendimiento académico"
+},
+{
+"col": "alertas_2",
+"label": "¿Con cuáles de los siguientes protocolos del Sistema de Alertas Escolares cuenta su institución para atender situaciones que afectan la permanencia y el bienestar de los estudiantes?Protocolo para la atención de situaciones de violencia o vulneración"
+},
+{
+"col": "alertas_3",
+"label": "¿Con cuáles de los siguientes protocolos del Sistema de Alertas Escolares cuenta su institución para atender situaciones que afectan la permanencia y el bienestar de los estudiantes?Protocolo para la atención de afectaciones a la salud mental (ansieda"
+},
+{
+"col": "alertas_4",
+"label": "¿Con cuáles de los siguientes protocolos del Sistema de Alertas Escolares cuenta su institución para atender situaciones que afectan la permanencia y el bienestar de los estudiantes?Protocolo para el acompañamiento a estudiantes en situación de embara"
+},
+{
+"col": "alertas_5",
+"label": "¿Con cuáles de los siguientes protocolos del Sistema de Alertas Escolares cuenta su institución para atender situaciones que afectan la permanencia y el bienestar de los estudiantes?Protocolo para la atención de estudiantes en situación de movilidad ("
+},
+{
+"col": "alertas_6",
+"label": "¿Con cuáles de los siguientes protocolos del Sistema de Alertas Escolares cuenta su institución para atender situaciones que afectan la permanencia y el bienestar de los estudiantes?Protocolo de seguimiento individualizado a estudiantes con múltiples"
+},
+{
+"col": "alertas_7",
+"label": "¿Con cuáles de los siguientes protocolos del Sistema de Alertas Escolares cuenta su institución para atender situaciones que afectan la permanencia y el bienestar de los estudiantes?Protocolo para el reporte y seguimiento de alertas en plataformas ins"
+},
+{
+"col": "alertas_8",
+"label": "Otro"
+}
+]
+},
+{
+"seccion": "inclusion",
+"id": "sexual",
+"titulo": "Proyecto de educación sexual articulado al currículo",
+"tipo": "single",
+"opciones": null
+},
+{
+"seccion": "inclusion",
+"id": "socioemo",
+"titulo": "Acompañamiento familiar en habilidades socioemocionales",
+"tipo": "single",
+"opciones": null
+},
+{
+"seccion": "inclusion",
+"id": "socioemo_est",
+"titulo": "Estrategias de acompañamiento familiar",
+"tipo": "multi",
+"opciones": [
+{
+"col": "socioemo_est_0",
+"label": "Escuelas de padres o talleres familiares"
+},
+{
+"col": "socioemo_est_1",
+"label": "Entrevistas individuales o reuniones con familias"
+},
+{
+"col": "socioemo_est_2",
+"label": "Jornadas de formación en habilidades socioemocionales"
+},
+{
+"col": "socioemo_est_3",
+"label": "Acompañamiento psicosocial familiar"
+},
+{
+"col": "socioemo_est_4",
+"label": "Círculos de diálogo con estudiantes y cuidadores"
+},
+{
+"col": "socioemo_est_5",
+"label": "Boletines o guías informativas sobre crianza y emociones"
+},
+{
+"col": "socioemo_est_6",
+"label": "Otro"
+}
+]
+},
+{
+"seccion": "lectura",
+"id": "lc_niveles",
+"titulo": "Niveles donde se implementa la lectura crítica",
+"tipo": "multi",
+"opciones": [
+{
+"col": "lc_niveles_0",
+"label": "Preescolar"
+},
+{
+"col": "lc_niveles_1",
+"label": "Básica primaria"
+},
+{
+"col": "lc_niveles_2",
+"label": "Básica secundaria"
+},
+{
+"col": "lc_niveles_3",
+"label": "Media"
+}
+]
+},
+{
+"seccion": "lectura",
+"id": "lc_nee",
+"titulo": "Lectura crítica para estudiantes con necesidades educativas especiales",
+"tipo": "multi",
+"opciones": [
+{
+"col": "lc_nee_0",
+"label": "Sí, por medio de adaptaciones curriculares"
+},
+{
+"col": "lc_nee_1",
+"label": "Sí, con apoyo de profesionales especializados (psicología, fonoaudiología, terapia ocupacional, etc)"
+},
+{
+"col": "lc_nee_2",
+"label": "Sí, a través de materiales pedagógicos adaptados"
+},
+{
+"col": "lc_nee_3",
+"label": "No se cuentan con estrategias específicas para NEE"
+}
+]
+},
+{
+"seccion": "lectura",
+"id": "lc_textos",
+"titulo": "Textos que promueven la diversidad cultural, de género y social",
+"tipo": "multi",
+"opciones": [
+{
+"col": "lc_textos_0",
+"label": "Sí, como parte del plan de estudios formal"
+},
+{
+"col": "lc_textos_1",
+"label": "Sí, en actividades extracurriculares o proyectos transversales"
+},
+{
+"col": "lc_textos_2",
+"label": "Sí, por iniciativa de algunos docentes"
+},
+{
+"col": "lc_textos_3",
+"label": "No se incluyen este tipo de textos"
+}
+]
+},
+{
+"seccion": "lectura",
+"id": "lc_seguim",
+"titulo": "Seguimiento al desarrollo de la lectura crítica",
+"tipo": "multi",
+"opciones": [
+{
+"col": "lc_seguim_0",
+"label": "A través de evaluaciones internas aplicadas periódicamente en todos los grados"
+},
+{
+"col": "lc_seguim_1",
+"label": "Mediante portafolios o registros acumulativos del trabajo de los estudiantes"
+},
+{
+"col": "lc_seguim_2",
+"label": "A través de observaciones sistemáticas en el aula documentadas por los docentes"
+},
+{
+"col": "lc_seguim_3",
+"label": "Mediante resultados de pruebas externas (Saber, diagnósticas, internacionales)"
+},
+{
+"col": "lc_seguim_4",
+"label": "No se realiza seguimiento longitudinal"
+},
+{
+"col": "lc_seguim_5",
+"label": "Otro"
+}
+]
+},
+{
+"seccion": "lectura",
+"id": "lc_areas",
+"titulo": "Áreas a las que se transfiere la lectura crítica",
+"tipo": "multi",
+"opciones": [
+{
+"col": "lc_areas_0",
+"label": "Ciencias naturales"
+},
+{
+"col": "lc_areas_1",
+"label": "Matemáticas"
+},
+{
+"col": "lc_areas_2",
+"label": "Ciencias sociales / ciudadanía"
+},
+{
+"col": "lc_areas_3",
+"label": "Lengua castellana"
+},
+{
+"col": "lc_areas_4",
+"label": "Artes y humanidades"
+},
+{
+"col": "lc_areas_5",
+"label": "Educación ética y valores"
+},
+{
+"col": "lc_areas_6",
+"label": "Tecnologías e informática"
+},
+{
+"col": "lc_areas_7",
+"label": "No se promueve la transferencia a otras áreas"
+},
+{
+"col": "lc_areas_8",
+"label": "Otro"
+}
+]
+},
+{
+"seccion": "steam",
+"id": "steam",
+"titulo": "Actividades para promover el enfoque STEAM",
+"tipo": "multi",
+"opciones": [
+{
+"col": "steam_0",
+"label": "Integración de proyectos STEAM en el currículo"
+},
+{
+"col": "steam_1",
+"label": "Talleres o actividades extracurriculares relacionadas con STEAM"
+},
+{
+"col": "steam_2",
+"label": "Colaboración con empresas o universidades en proyectos STEAM"
+},
+{
+"col": "steam_3",
+"label": "Capacitación continua para docentes en áreas STEAM"
+},
+{
+"col": "steam_4",
+"label": "Inversiones en infraestructura y tecnología STEAM"
+},
+{
+"col": "steam_5",
+"label": "Participación en competencias o ferias STEAM"
+},
+{
+"col": "steam_6",
+"label": "No aplica"
+},
+{
+"col": "steam_7",
+"label": "Otro"
+}
+]
+},
+{
+"seccion": "steam",
+"id": "redes",
+"titulo": "Manejo responsable de redes sociales y dispositivos",
+"tipo": "multi",
+"opciones": [
+{
+"col": "redes_0",
+"label": "Sí, está incluida en el currículo académico"
+},
+{
+"col": "redes_1",
+"label": "Sí, se implementa mediante talleres o charlas puntuales"
+},
+{
+"col": "redes_2",
+"label": "Sí, a través de campañas institucionales de sensibilización"
+},
+{
+"col": "redes_3",
+"label": "Sí, mediante apoyo de aliados externos (ONG, expertos, etc)"
+},
+{
+"col": "redes_4",
+"label": "No, pero se encuentra en proceso de diseño o planificación"
+},
+{
+"col": "redes_5",
+"label": "No, actualmente no se cuenta con ninguna estrategia"
+}
+]
+},
+{
+"seccion": "steam",
+"id": "ia_protocolo",
+"titulo": "Protocolo o ruta para el uso de IA en el aula",
+"tipo": "single",
+"opciones": null
+},
+{
+"seccion": "steam",
+"id": "ia_frecuencia",
+"titulo": "Frecuencia de uso pedagógico de IA en el aula",
+"tipo": "single",
+"opciones": null
+},
+{
+"seccion": "steam",
+"id": "ia_formacion",
+"titulo": "Docentes formados en uso de IA",
+"tipo": "single",
+"opciones": null
+}
+]
+}

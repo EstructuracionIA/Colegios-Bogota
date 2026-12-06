@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colegios privados de Bogotá – Tablero gerencial</title>
+<meta name="description" content="Matrícula 2015-2025, proyección de cierres 2025-2030, área del lote y Censo SED 2025 de colegios privados de Bogotá.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%23671C34%27/%3E%3Cpath d=%27M5 19V10l7-5 7 5v9z%27 fill=%27%23fff%27/%3E%3C/svg%3E"><link rel="stylesheet" href="css/tema.css"><link rel="stylesheet" href="css/app.css">
+<script src="vendor/d3.min.js"></script></head>
+<body><div id="cargando">Cargando tablero…</div>
+<div id="dash-root">
+<div class="cb" id="tablero">
+  <header class="cb-head" id="encabezado">
+    <div class="cb-brand">
+      <div class="cb-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M12 5V2l3 1.5L12 5"/></svg></div>
+      <div>
+        <h1 class="cb-title">Colegios privados de Bogotá</h1>
+        <p class="cb-sub">Tablero gerencial · Matrícula MEN 2015-2025 · Proyección de cierres 2025-2030 · Área del lote (Catastro) · Censo SED 2025</p>
+      </div>
+    </div>
+  </header>
+  <p class="cb-take" id="lectura">En <b data-draw="t_ambito" class="dash-skeleton">—</b> hay <b data-draw="t_col" data-source="kpi" data-field="colegios" data-row="0" class="dash-skeleton">—</b> colegios privados activos con <b data-draw="t_mat" data-source="kpi" data-field="matricula" data-row="0" class="dash-skeleton">—</b> estudiantes en 2025. La matrícula privada <span data-draw="t_dir">—</span> <b data-draw="t_var" data-source="kpi" data-field="var_mat_10a" data-row="0" class="dash-skeleton">—</b> desde 2015, y el modelo espera <b data-draw="t_cie" data-source="kpi" data-field="cierres" data-row="0" class="dash-skeleton">—</b> cierres entre 2025 y 2030 (<b data-draw="t_pct" data-source="kpi" data-field="pct_cierres" data-row="0" class="dash-skeleton">—</b> de los colegios de hoy).</p>
+
+  <div class="cb-filters" id="filtros">
+    <div class="cb-f"><label for="f-loc">Localidad</label><select id="f-loc" class="dash-select" data-draw="f_loc" data-source="colegios" aria-label="Localidad"></select></div>
+    <div class="cb-f"><label for="f-est">Estrato</label><select id="f-est" class="dash-select" data-draw="f_est" data-source="colegios" aria-label="Estrato"></select></div>
+    <div class="cb-f"><label for="f-rie">Nivel de riesgo a 2030</label><select id="f-rie" class="dash-select" data-draw="f_rie" data-source="colegios" aria-label="Nivel de riesgo"></select></div>
+    <div class="cb-f"><label for="f-tam">Tamaño (matrícula 2025)</label><select id="f-tam" class="dash-select" data-draw="f_tam" data-source="colegios" aria-label="Tamaño"></select></div>
+    <button type="button" class="cb-btn" id="f-reset">Quitar filtros</button>
+    <div class="cb-chips" data-draw="chips"></div>
+  </div>
+
+  <div class="cb-body">
+    <nav class="cb-nav" id="navegacion" aria-label="Secciones">
+      <button type="button" data-sec="inicio" class="is-on">Resumen ejecutivo</button>
+      <button type="button" data-sec="mapa">Georreferenciación</button>
+      <button type="button" data-sec="matricula">Matrícula 2015-2025</button>
+      <button type="button" data-sec="cierres">Proyección de cierres</button>
+      <button type="button" data-sec="lote">Área del lote</button>
+      <button type="button" data-sec="ficha">Ficha del colegio</button>
+      <div class="cb-navsep">Censo SED 2025</div>
+      <button type="button" data-sec="oferta">Oferta y comunidad</button>
+      <button type="button" data-sec="infra">Infraestructura e inclusión</button>
+      <button type="button" data-sec="pedagogia">Lectura, STEAM e IA</button>
+    </nav>
+
+    <main class="cb-main">
+      <section class="cb-sec" id="inicio">
+        <h2>Resumen ejecutivo</h2>
+        <p class="cb-note" data-hist-note hidden>La serie histórica (2015-2024) se filtra solo por localidad; los demás filtros aplican a los colegios activos en 2025.</p>
+        <div class="cb-grid k" id="kpis">
+          <div class="cb-card cb-kpi" id="k-col"><p class="lab">Colegios privados activos 2025</p><p class="val dash-skeleton" data-draw="k_col" data-source="kpi" data-field="colegios" data-row="0">—</p><p class="sub">MEN, año 2025</p></div>
+          <div class="cb-card cb-kpi" id="k-mat"><p class="lab">Matrícula 2025</p><p class="val dash-skeleton" data-draw="k_mat" data-source="kpi" data-field="matricula" data-row="0">—</p><p class="sub"><span data-draw="k_var" data-source="kpi" data-field="var_mat_10a" data-row="0">—</span> frente a 2015</p></div>
+          <div class="cb-card cb-kpi" id="k-cie"><p class="lab">Cierres esperados 2025-2030</p><p class="val dash-skeleton" data-draw="k_cie" data-source="kpi" data-field="cierres" data-row="0">—</p><p class="sub"><span data-draw="k_cie27" data-source="kpi" data-field="cierres_2027_2030" data-row="0">—</span> entre 2027 y 2030</p></div>
+          <div class="cb-card cb-kpi" id="k-m30"><p class="lab">Matrícula esperada 2030</p><p class="val dash-skeleton" data-draw="k_m30" data-source="kpi" data-field="mat_2030" data-row="0">—</p><p class="sub"><span data-draw="k_m30v" data-source="kpi" data-field="var_mat_2030" data-row="0">—</span> frente a 2025 (colegios de hoy)</p></div>
+          <div class="cb-card cb-kpi" id="k-rie"><p class="lab">Colegios en riesgo alto o muy alto</p><p class="val dash-skeleton" data-draw="k_rie" data-source="kpi" data-field="riesgo_alto" data-row="0">—</p><p class="sub">Probabilidad de cierre a 2030 ≥ 25%</p></div>
+          <div class="cb-card cb-kpi" id="k-area"><p class="lab">Área mediana del lote</p><p class="val dash-skeleton" data-draw="k_area" data-source="kpi" data-field="area_mediana" data-row="0">—</p><p class="sub">m², Catastro Distrital</p></div>
+        </div>
+        <div class="cb-grid w2">
+          <div class="cb-card" id="c-serie"><h3>Matrícula privada: observada 2015-2025 y esperada a 2030</h3><p class="cb-cap">La línea punteada es la matrícula esperada de los colegios activos hoy (no incluye colegios nuevos).</p><div class="cb-chart" data-draw="ch_serie" data-source="serie"></div></div>
+          <div class="cb-card" id="c-cierres"><h3>Colegios que cierran por año</h3><p class="cb-cap">Año = último año con matrícula. 2015-2024 observados; 2025-2030 esperados por el modelo.</p><div class="cb-chart" data-draw="ch_cierres" data-source="serie"></div></div>
+        </div>
+        <div class="cb-grid w2">
+          <div class="cb-card" id="c-loc"><h3>Matrícula 2025 por localidad</h3><p class="cb-cap">Haz clic en una localidad para filtrar todo el tablero.</p><div class="cb-hb" data-draw="hb_loc" data-source="por_localidad"></div></div>
+          <div class="cb-card" id="c-niv"><h3>Colegios por nivel de riesgo de cierre a 2030</h3><p class="cb-cap">Probabilidad acumulada de cierre 2025-2030. Clic para filtrar.</p><div class="cb-chart" data-draw="ch_niveles" data-source="niveles"></div></div>
+        </div>
+      </section>
+
+      <section class="cb-sec" id="mapa" hidden>
+        <h2>Georreferenciación</h2>
+        <p class="cb-lead">Cada punto es un colegio privado activo en 2025, con su tamaño según la matrícula y su color según el riesgo de cierre. Las localidades se colorean con el indicador elegido. Usa la rueda o los botones para acercar, y haz clic en un colegio para ver su ficha.</p>
+        <div class="cb-row">
+          <label class="cb-note" for="m-ind">Colorear localidades por</label>
+          <select id="m-ind" class="dash-select" aria-label="Indicador del mapa">
+            <option value="matricula">Matrícula 2025</option>
+            <option value="colegios">Colegios activos 2025</option>
+            <option value="cierres">Cierres esperados 2025-2030</option>
+            <option value="pct_cierre">% de colegios con cierre esperado</option>
+            <option value="var_mat">Variación de la matrícula 2015-2025</option>
+            <option value="area_mediana">Área mediana del lote</option>
+          </select>
+          <label class="cb-note"><input type="checkbox" id="m-pts" checked> Mostrar colegios</label>
+        </div>
+        <div class="cb-grid w2">
+          <div class="cb-card" id="c-mapa"><div class="cb-map" data-draw="mapa" data-source="localidades por_localidad colegios"></div></div>
+          <div class="cb-card" id="c-tloc"><h3>Indicadores por localidad</h3><p class="cb-cap">Clic en una fila para filtrar. Clic en un encabezado para ordenar.</p>
+            <div class="cb-tblwrap"><table class="cb-tbl" data-source="por_localidad" data-row-key="localidad">
+              <thead><tr><th data-field="localidad" data-sort="localidad">Localidad</th><th class="n" data-field="colegios" data-sort="colegios">Colegios</th><th class="n" data-field="matricula" data-sort="matricula">Matrícula 2025</th><th class="n" data-field="var_mat" data-sort="var_mat">Var. 2015-25</th><th class="n" data-field="cierres" data-sort="cierres">Cierres esp.</th><th class="n" data-field="area_mediana" data-sort="area_mediana">Área med. m²</th></tr></thead>
+              <tbody data-draw="t_loc"></tbody>
+            </table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cb-sec" id="matricula" hidden>
+        <h2>Matrícula 2015-2025</h2>
+        <p class="cb-lead">Matrícula reportada por los colegios privados al Ministerio de Educación (incluye la matrícula oficial contratada en algunos colegios).</p>
+        <p class="cb-note" data-hist-note hidden>La serie histórica se filtra solo por localidad; los demás filtros aplican a los colegios activos en 2025.</p>
+        <div class="cb-grid k">
+          <div class="cb-card cb-kpi" id="k-m15"><p class="lab">Matrícula 2015</p><p class="val dash-skeleton" data-draw="k_m15" data-source="serie" data-field="matricula" data-where="anio=2015">—</p><p class="sub"><span data-draw="k_e15" data-source="serie" data-field="establecimientos" data-where="anio=2015">—</span> establecimientos</p></div>
+          <div class="cb-card cb-kpi" id="k-m25"><p class="lab">Matrícula 2025</p><p class="val dash-skeleton" data-draw="k_m25" data-source="serie" data-field="matricula" data-where="anio=2025">—</p><p class="sub"><span data-draw="k_e25" data-source="serie" data-field="establecimientos" data-where="anio=2025">—</span> establecimientos</p></div>
+          <div class="cb-card cb-kpi" id="k-cerr"><p class="lab">Cierres observados 2015-2024</p><p class="val dash-skeleton" data-draw="k_cerr" data-source="kpi" data-field="cerrados_hist" data-row="0">—</p><p class="sub"><span data-draw="k_nuev" data-source="kpi" data-field="nuevos_hist" data-row="0">—</span> colegios nuevos 2016-2025</p></div>
+        </div>
+        <div class="cb-grid w2">
+          <div class="cb-card" id="c-est"><h3>Establecimientos y cierres por año</h3><div class="cb-chart" data-draw="ch_est" data-source="serie"></div></div>
+          <div class="cb-card" id="c-varloc"><h3>Variación de la matrícula 2015-2025 por localidad</h3><div class="cb-hb" data-draw="hb_varloc" data-source="por_localidad"></div></div>
+        </div>
+        <div class="cb-grid w2">
+          <div class="cb-card" id="c-tam"><h3>Colegios y matrícula por tamaño (2025)</h3><p class="cb-cap">La mayoría de colegios son pequeños, pero la matrícula se concentra en los grandes.</p><div class="cb-chart" data-draw="ch_tam" data-source="tamanos"></div></div>
+          <div class="cb-card" id="c-caidas"><h3>Mayores caídas de matrícula 2023-2025</h3><p class="cb-cap">Colegios con 100 estudiantes o más en 2023, según el filtro actual.</p>
+            <div class="cb-tblwrap"><table class="cb-tbl" data-source="colegios" data-row-key="codigo">
+              <thead><tr><th data-field="nombre">Colegio</th><th data-field="localidad">Localidad</th><th class="n" data-field="mat_2023">2023</th><th class="n" data-field="mat_2025">2025</th><th class="n" data-field="var_2a">Var.</th></tr></thead>
+              <tbody data-draw="t_caidas"></tbody>
+            </table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cb-sec" id="cierres" hidden>
+        <h2>Proyección de cierres 2025-2030</h2>
+        <p class="cb-lead">Para cada colegio, la probabilidad de que cada año sea el último con matrícula, según lo que pasó con los colegios de su mismo tamaño y caída de matrícula en 2015-2024. El total por año es la suma de probabilidades; la lista asigna esos cupos a los colegios más riesgosos.</p>
+        <div class="cb-grid k" data-draw="k_anios" data-source="proy"></div>
+        <div class="cb-grid w2">
+          <div class="cb-card" id="c-proy"><h3>Cierres esperados por año y nivel de riesgo</h3><div class="cb-chart" data-draw="ch_proy" data-source="proy"></div></div>
+          <div class="cb-card" id="c-heat"><h3>Cierres esperados por localidad y año</h3><p class="cb-cap">Suma de probabilidades de los colegios de cada localidad.</p><div data-draw="heat" data-source="loc_anio"></div></div>
+        </div>
+        <div class="cb-card" id="c-lista">
+          <h3>Colegios con cierre proyectado</h3>
+          <div class="cb-row">
+            <div class="cb-tabs" id="tabs-anio">
+              <button type="button" class="cb-btn is-on" data-anio="">Todos 2025-2030</button>
+              <button type="button" class="cb-btn" data-anio="2025">2025</button>
+              <button type="button" class="cb-btn" data-anio="2026">2026</button>
+              <button type="button" class="cb-btn" data-anio="2027">2027</button>
+              <button type="button" class="cb-btn" data-anio="2028">2028</button>
+              <button type="button" class="cb-btn" data-anio="2029">2029</button>
+              <button type="button" class="cb-btn" data-anio="2030">2030</button>
+              <button type="button" class="cb-btn" data-anio="todos">Todos los colegios</button>
+            </div>
+            <input type="search" class="cb-in" id="q-cierres" placeholder="Buscar colegio o código…" aria-label="Buscar colegio">
+          </div>
+          <p class="cb-note" data-draw="n_lista">—</p>
+          <div class="cb-tblwrap"><table class="cb-tbl" data-source="colegios" data-row-key="codigo">
+            <thead><tr><th class="n" data-field="orden_riesgo" data-sort="orden_riesgo">#</th><th data-field="nombre" data-sort="nombre">Colegio</th><th data-field="localidad" data-sort="localidad">Localidad</th><th class="n" data-field="mat_2025" data-sort="mat_2025">Matrícula 2025</th><th class="n" data-field="var_2a" data-sort="var_2a">Var. 2 años</th><th class="n" data-field="p_acum" data-sort="p_acum">Prob. cierre 2025-30</th><th data-field="anio_cierre" data-sort="anio_cierre">Año proyectado</th><th class="n" data-field="area_lote" data-sort="area_lote">Área lote m²</th><th data-field="alerta">Alerta</th></tr></thead>
+            <tbody data-draw="t_cierres"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section class="cb-sec" id="lote" hidden>
+        <h2>Área del lote</h2>
+        <p class="cb-lead">Área de terreno catastral del lote donde funciona cada colegio, buscada por su dirección oficial en Catastro Distrital (UAECD). En lotes en propiedad horizontal el área es la de todo el lote.</p>
+        <div class="cb-grid w2">
+          <div class="cb-card" id="c-bandas"><h3>Colegios por área del lote y % con cierre proyectado</h3><div class="cb-chart" data-draw="ch_bandas" data-source="bandas_area"></div></div>
+          <div class="cb-card" id="c-conf"><h3>Confianza de la ubicación del lote</h3><div class="cb-hb" data-draw="hb_conf" data-source="confianza"></div><p class="cb-cap">Alta: dirección encontrada y lote con destino educativo. Media: dirección sin destino educativo o lote educativo ubicado por coordenadas. Baja: ubicado por coordenadas en un lote no educativo.</p></div>
+        </div>
+        <div class="cb-card" id="c-scatter"><h3>Área del lote frente a matrícula 2025</h3><p class="cb-cap">Escalas logarítmicas. Color según el nivel de riesgo de cierre. Clic en un punto para ver la ficha.</p><div class="cb-chart tall" data-draw="ch_scatter" data-source="colegios"></div></div>
+      </section>
+
+      <section class="cb-sec" id="ficha" hidden>
+        <h2>Ficha del colegio</h2>
+        <div class="cb-card" id="c-buscar">
+          <input type="search" class="cb-in" id="q-ficha" placeholder="Escribe el nombre o el código DANE del colegio…" aria-label="Buscar colegio">
+          <div class="cb-res" data-draw="ficha_res" data-source="colegios"></div>
+        </div>
+        <div class="cb-card cb-ficha" id="c-ficha" data-draw="ficha" data-source="colegios"></div>
+        <div class="cb-grid w2">
+          <div class="cb-card" id="c-fmat"><h3>Matrícula del colegio: observada y proyectada</h3><div class="cb-chart" data-draw="ch_fmat" data-source="colegios"></div></div>
+          <div class="cb-card" id="c-fprob"><h3>Probabilidad de cierre por año</h3><div class="cb-chart" data-draw="ch_fprob" data-source="colegios"></div></div>
+        </div>
+      </section>
+
+      <section class="cb-sec" id="oferta" hidden>
+        <h2>Censo SED 2025: oferta y comunidad educativa</h2>
+        <p class="cb-lead">Respuestas de los colegios privados al Censo de Instituciones Privadas 2025 de la Secretaría de Educación. Aquí solo aplican los filtros de localidad y estrato.</p>
+        <div class="cb-grid k">
+          <div class="cb-card cb-kpi" id="k-cen"><p class="lab">Instituciones censadas</p><p class="val dash-skeleton" data-draw="c_inst" data-source="censo_kpi" data-field="instituciones" data-row="0">—</p></div>
+          <div class="cb-card cb-kpi" id="k-cmat"><p class="lab">Matrícula reportada</p><p class="val dash-skeleton" data-draw="c_mat" data-source="censo_kpi" data-field="matricula" data-row="0">—</p></div>
+          <div class="cb-card cb-kpi" id="k-ccup"><p class="lab">Ocupación de cupos</p><p class="val dash-skeleton" data-draw="c_ocu" data-source="censo_kpi" data-field="ocupacion" data-row="0">—</p><p class="sub"><span data-draw="c_cup" data-source="censo_kpi" data-field="cupos" data-row="0">—</span> cupos ofrecidos</p></div>
+          <div class="cb-card cb-kpi" id="k-cdoc"><p class="lab">Docentes</p><p class="val dash-skeleton" data-draw="c_doc" data-source="censo_kpi" data-field="docentes" data-row="0">—</p><p class="sub"><span data-draw="c_docm" data-source="censo_kpi" data-field="pct_docentes_mujeres" data-row="0">—</span> mujeres</p></div>
+          <div class="cb-card cb-kpi" id="k-crat"><p class="lab">Estudiantes por docente</p><p class="val dash-skeleton" data-draw="c_rat" data-source="censo_kpi" data-field="est_por_docente" data-row="0">—</p></div>
+        </div>
+        <div class="cb-card" id="c-grados"><h3>Cupos y matrícula por grado</h3><div class="cb-chart" data-draw="ch_grados" data-source="censo_grados"></div></div>
+        <div class="cb-card" id="c-pension"><h3>Rango de pensión mensual promedio por nivel</h3><p class="cb-cap">% de instituciones que ofrecen cada nivel (excluye «No aplica»).</p><div data-draw="pension" data-source="censo_resp"></div></div>
+        <div class="cb-grid w2">
+          <div class="cb-card" id="c-doc"><h3>Docentes certificados en inglés (MCER)</h3><div class="cb-hb" data-draw="hb_ingles" data-source="censo_kpi"></div></div>
+          <div class="cb-card" id="c-etn"><h3>Estudiantes que se reconocen en un grupo étnico</h3><div class="cb-hb" data-draw="hb_etnico" data-source="censo_kpi"></div></div>
+        </div>
+        <div class="cb-grid w2">
+          <div class="cb-card" id="q-grados"><h3>Grados que ofrecen</h3><div class="cb-hb" data-draw="q" data-q="grados" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-catedras"><h3>Cátedras de política pública en el PEI</h3><div class="cb-hb" data-draw="q" data-q="catedras" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-idiomas"><h3>Idiomas que enseñan (además del español)</h3><div class="cb-hb" data-draw="q" data-q="idiomas" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-asoc"><h3>Asociación de colegios privados a la que pertenecen</h3><div class="cb-hb" data-draw="q" data-q="asoc_cual" data-source="censo_resp"></div></div>
+        </div>
+      </section>
+
+      <section class="cb-sec" id="infra" hidden>
+        <h2>Censo SED 2025: infraestructura, primera infancia e inclusión</h2>
+        <p class="cb-lead">% de instituciones censadas con cada elemento o estrategia. Aplican los filtros de localidad y estrato.</p>
+        <div class="cb-grid w2">
+          <div class="cb-card" id="q-dotacion"><h3>Dotaciones para estudiantes</h3><p class="cb-cap">Instituciones que tienen al menos una unidad.</p><div class="cb-hb" data-draw="q" data-q="dotacion" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-discap"><h3>Adaptaciones para personas con discapacidad</h3><div class="cb-hb" data-draw="q" data-q="discap" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-pi_inclusion"><h3>Primera infancia: estrategias de inclusión</h3><div class="cb-hb" data-draw="q" data-q="pi_inclusion" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-pi_valoracion"><h3>Primera infancia: valoración del desarrollo</h3><div class="cb-hb" data-draw="q" data-q="pi_valoracion" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-pi_familias"><h3>Primera infancia: participación de las familias</h3><div class="cb-hb" data-draw="q" data-q="pi_familias" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-alertas"><h3>Protocolos del Sistema de Alertas Escolares</h3><div class="cb-hb" data-draw="q" data-q="alertas" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-sexual"><h3>Proyecto de educación sexual articulado al currículo</h3><div class="cb-hb" data-draw="q" data-q="sexual" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-socioemo_est"><h3>Acompañamiento familiar en habilidades socioemocionales</h3><div class="cb-hb" data-draw="q" data-q="socioemo_est" data-source="censo_resp"></div></div>
+        </div>
+      </section>
+
+      <section class="cb-sec" id="pedagogia" hidden>
+        <h2>Censo SED 2025: lectura crítica, STEAM e inteligencia artificial</h2>
+        <p class="cb-lead">% de instituciones censadas. Aplican los filtros de localidad y estrato.</p>
+        <div class="cb-grid w2">
+          <div class="cb-card" id="q-ia_protocolo"><h3>Protocolo para el uso de IA en el aula</h3><div class="cb-hb" data-draw="q" data-q="ia_protocolo" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-ia_frecuencia"><h3>Frecuencia de uso pedagógico de IA</h3><div class="cb-hb" data-draw="q" data-q="ia_frecuencia" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-ia_formacion"><h3>Docentes formados en IA</h3><div class="cb-hb" data-draw="q" data-q="ia_formacion" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-steam"><h3>Actividades para promover STEAM</h3><div class="cb-hb" data-draw="q" data-q="steam" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-redes"><h3>Manejo responsable de redes y dispositivos</h3><div class="cb-hb" data-draw="q" data-q="redes" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-lc_niveles"><h3>Niveles con estrategias de lectura crítica</h3><div class="cb-hb" data-draw="q" data-q="lc_niveles" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-lc_areas"><h3>Áreas a las que se transfiere la lectura crítica</h3><div class="cb-hb" data-draw="q" data-q="lc_areas" data-source="censo_resp"></div></div>
+          <div class="cb-card" id="q-lc_seguim"><h3>Seguimiento a la lectura crítica</h3><div class="cb-hb" data-draw="q" data-q="lc_seguim" data-source="censo_resp"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <details class="cb-notes" id="notas">
+    <summary>Notas, definiciones y fuentes</summary>
+    <ul>
+      <li>Matrícula y establecimientos: Ministerio de Educación Nacional, Establecimientos educativos de preescolar, básica y media (datos.gov.co), Bogotá D.C., sector no oficial, 2015-2025. Incluye la matrícula oficial contratada que reportan algunos colegios privados.</li>
+      <li>Serie histórica por localidad: cerca del 14% de los registros 2015-2024 (sobre todo colegios ya cerrados) no tienen localidad conocida; cuentan en el total de Bogotá pero no en ninguna localidad, así que la variación por localidad es aproximada.</li>
+      <li>Cierre: el código del colegio no aparece en el año siguiente. Puede ser un cierre real, una fusión o un cambio de código. Algunas caídas abruptas de 2025 están marcadas como alerta para verificar.</li>
+      <li>Proyección de cierres: modelo por tamaño y variación de matrícula a 2 años, extendido a 2030 con lo que pasó con las cohortes 2015-2024. En pruebas con datos pasados se desvió -5% (cohorte 2022) y +19% (cohorte 2021). No incluye colegios que abran después de 2025 ni choques como la pandemia.</li>
+      <li>Matrícula esperada a 2030: tendencia de cada colegio 2022-2025 mezclada con la de Bogotá y amortiguada, multiplicada por la probabilidad de que siga abierto.</li>
+      <li>Área del lote: Catastro Distrital (UAECD/IDECA), capa Lote y tabla Predio, consultada el 5 de diciembre de 2026. Área de terreno catastral de todos los predios del lote.</li>
+      <li>Censo: Secretaría de Educación del Distrito, Censo de Instituciones Privadas 2025 (consolidado de colegios publicado en su portal). Es anónimo: no se cruza con los colegios del MEN salvo en la ficha cuando el vínculo es confiable.</li>
+      <li>Localidades: límites de Datos Abiertos Bogotá; ubicación de colegios: capa de colegios de la SED.</li>
+    </ul>
+  </details>
+</div>
+
+</div>
+<script src="js/runtime.js"></script>
+<script src="js/core.js"></script><script src="js/calcs.js"></script><script src="js/draw1.js"></script><script src="js/draw2.js"></script>
+<script>dashCargar();</script>
+</body></html>

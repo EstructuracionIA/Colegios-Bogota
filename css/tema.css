@@ -1,0 +1,10 @@
+/* Variables de tema que en Claude provee el visor; aquí se definen para la versión pública. */
+:root{--color-fg:#1a1a1a;--color-fg-muted:#5f6368;--color-bg:#fff;--color-panel:#fafafa;--color-border-line:#e5e5e5;--color-ok:#2e7d32;--color-warn:#e08a00;--color-bad:#c62828;
+--font-anthropic-sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;--font-anthropic-serif:Georgia,serif;--cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:15px;--cds-font-size-title:26px;--cds-font-weight-medium:600;
+--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:12px;--cds-chart-muted:#bbb;--cds-chart-status-critical:#c62828;--cds-chart-grid:#eee;--cds-chart-axis:#ccc;
+--cds-text-secondary:#666;--cds-surface-popover:#fff;--cds-border:#ddd;--cds-shadow-popover:0 2px 8px rgba(0,0,0,.15)}
+html,body{margin:0;background:#fff;color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+body{padding:16px;max-width:1440px;margin:0 auto}
+.dash-skeleton{background:#eee;border-radius:4px;color:transparent}
+.dash-select{font:inherit;padding:6px 8px;border:1px solid var(--cds-border);border-radius:8px;background:#fff}
+#cargando{padding:40px;text-align:center;color:#666}
