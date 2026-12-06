@@ -149,8 +149,8 @@
     fn: (colegios) => {
       const p = dash.params() || {};
       const r = window.CB.filt(window.CB.rows(colegios), p);
-      return ['Menos de 200 m²', '200 a 499 m²', '500 a 999 m²', '1.000 a 2.499 m²', '2.500 a 9.999 m²', '10.000 m² o más', 'Sin dato'].map((b) => {
-        const g = r.filter((x) => (x.banda_area || 'Sin dato') === b);
+      return ['Menos de 200 m²', '200 a 499 m²', '500 a 999 m²', '1.000 a 2.499 m²', '2.500 a 9.999 m²', '10.000 m² o más'].map((b) => {
+        const g = r.filter((x) => x.banda_area === b);
         const c = g.filter((x) => x.anio_cierre && x.anio_cierre !== 'Sigue abierto').length;
         return { banda: b, colegios: g.length, matricula_promedio: g.length ? Math.round(g.reduce((s, x) => s + (x.mat_2025 || 0), 0) / g.length) : null, con_cierre: c, pct_cierre: g.length ? Math.round((c / g.length) * 1000) / 1000 : null };
       });
@@ -164,7 +164,7 @@
     fn: (colegios) => {
       const p = dash.params() || {};
       const r = window.CB.filt(window.CB.rows(colegios), p);
-      return ['Alta', 'Media', 'Baja', 'Sin dato'].map((c) => ({ confianza: c, colegios: r.filter((x) => (x.confianza_lote || 'Sin dato') === c).length }));
+      return ['Alta', 'Media', 'Baja'].map((c) => ({ confianza: c, colegios: r.filter((x) => x.confianza_lote === c).length }));
     },
   });
 

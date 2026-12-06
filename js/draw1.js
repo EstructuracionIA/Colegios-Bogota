@@ -118,8 +118,8 @@
       const rs = CB.rArea;
       pts = root.append('g').selectAll('circle').data(rows.sort((a, b) => (b.area_lote || 0) - (a.area_lote || 0))).join('circle')
         .attr('class', (x) => 'pt' + (p.col === x.codigo ? ' sel' : '')).attr('cx', (x) => proj([x.lon, x.lat])[0]).attr('cy', (x) => proj([x.lon, x.lat])[1]).attr('r', (x) => rs(x.area_lote))
-        .style('fill', (x) => CB.rcol(x.nivel_riesgo)).style('fill-opacity', (x) => (x.area_lote ? 0.85 : 0.3))
-        .on('mousemove', (ev, x) => CB.showTip(el, tip, ev, [x.nombre, `${x.localidad} · estrato ${x.estrato}`, `Matrícula 2025: ${CB.n(x.mat_2025)} (${CB.spct(x.var_2a)} en 2 años)`, `Área del lote: ${x.area_lote ? CB.n(x.area_lote) + ' m²' : 'sin dato'}`, `Alerta ${x.nivel_riesgo.toLowerCase()} · ${x.motivo_alerta}`, `Caída desde el pico: ${CB.spct(x.caida_pico)} · tendencia ${CB.spct(x.tend_anual)}/año`, `Prob. de cierre 2025-30 (modelo): ${CB.pct(x.p_acum)}`, 'Clic para ver la ficha']))
+        .style('fill', (x) => CB.rcol(x.nivel_riesgo)).style('fill-opacity', 0.85)
+        .on('mousemove', (ev, x) => CB.showTip(el, tip, ev, [x.nombre, `${x.localidad} · estrato ${x.estrato}`, `Matrícula 2025: ${CB.n(x.mat_2025)} (${CB.spct(x.var_2a)} en 2 años)`, `Área del lote: ${CB.n(x.area_lote)} m²`, `Alerta ${x.nivel_riesgo.toLowerCase()} · ${x.motivo_alerta}`, `Caída desde el pico: ${CB.spct(x.caida_pico)} · tendencia ${CB.spct(x.tend_anual)}/año`, `Prob. de cierre 2025-30 (modelo): ${CB.pct(x.p_acum)}`, 'Clic para ver la ficha']))
         .on('mouseleave', () => CB.hideTip(tip))
         .on('click', (ev, x) => { ev.stopPropagation(); CB.verFicha(x.codigo); });
       pts.each(function (x) { this.__r = rs(x.area_lote); });
@@ -150,7 +150,7 @@
       CB.NIV.forEach((n) => add(CB.rcol(n), `Alerta ${n.toLowerCase()}`));
       const sz = document.createElement('span'); sz.style.display = 'flex'; sz.style.flexWrap = 'wrap'; sz.style.alignItems = 'center'; sz.style.gap = '6px 12px'; sz.style.flexBasis = '100%'; sz.append(document.createTextNode('Tamaño = área del lote:'));
       [200, 2000, 20000, 200000].forEach((a) => { const r = CB.rArea(a); const sv = d3.create('svg').attr('width', 2 * r + 2).attr('height', 2 * r + 2).style('vertical-align', 'middle'); sv.append('circle').attr('cx', r + 1).attr('cy', r + 1).attr('r', r).style('fill', 'none').style('stroke', 'var(--color-fg-muted)'); const it = document.createElement('span'); it.style.whiteSpace = 'nowrap'; it.style.display = 'inline-flex'; it.style.alignItems = 'center'; it.style.gap = '4px'; it.append(sv.node(), document.createTextNode(CB.n(a) + ' m²')); sz.appendChild(it); });
-      sz.append(document.createTextNode('· tenue = sin dato')); lg.appendChild(sz);
+      lg.appendChild(sz);
     }
     el.appendChild(lg);
   });

@@ -83,7 +83,7 @@
   });
   dash.draw('hb_conf', (el) => {
     const d = dash.data('confianza'); if (CB.wait(el, d.status)) return;
-    const col = { Alta: 'var(--color-ok)', Media: 'var(--color-warn)', Baja: 'var(--color-bad)', 'Sin dato': 'var(--cds-chart-muted)' };
+    const col = { Alta: 'var(--color-ok)', Media: 'var(--color-warn)', Baja: 'var(--color-bad)' };
     CB.hbars(el, d.data.map((x) => ({ label: x.confianza, value: x.colegios, text: CB.n(x.colegios), color: col[x.confianza] })));
   });
   dash.draw('ch_scatter', (el) => {
@@ -147,9 +147,9 @@
     item('Orden de riesgo', `${CB.n(x.orden_riesgo)} de 1.393`, 'orden_riesgo');
     item('Matrícula esperada 2030', CB.n(x.proy_2030), 'proy_2030');
     item('Tamaño · variación (modelo)', `${x.banda_tamano} · ${x.banda_var}`);
-    item('Área del lote', x.area_lote ? CB.n(x.area_lote) + ' m²' : 'Sin dato', 'area_lote');
-    item('Área construida del lote', x.area_construida ? CB.n(x.area_construida) + ' m²' : 'Sin dato', 'area_construida');
-    item('Confianza del lote', x.confianza_lote || 'Sin dato', 'confianza_lote');
+    item('Área del lote', CB.n(x.area_lote) + ' m²', 'area_lote');
+    item('Área construida del lote', x.area_construida ? CB.n(x.area_construida) + ' m²' : 'No registrada', 'area_construida');
+    item('Confianza del lote', x.confianza_lote, 'confianza_lote');
     item('Lote catastral', x.lote_catastral || '—', 'lote_catastral');
     item('Calendario', x.calendario || '—', 'calendario');
     item('Jornadas', x.jornadas || '—', 'jornadas');
