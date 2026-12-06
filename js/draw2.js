@@ -30,10 +30,10 @@
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - 26})`).call(d3.axisBottom(x));
     const tip = CB.tip(el);
     st.forEach((s) => svg.append('g').selectAll('rect').data(s).join('rect').attr('x', (p) => x(p.data.anio)).attr('width', x.bandwidth()).attr('y', (p) => y(p[1])).attr('height', (p) => Math.max(0, y(p[0]) - y(p[1]))).style('fill', CB.rcol(s.key))
-      .on('mousemove', (ev, p) => CB.showTip(el, tip, ev, [String(p.data.anio), `Riesgo ${s.key.toLowerCase()}: ${CB.n1(p.data[s.key])}`, `Total esperado: ${CB.n1(p.data.esperados)}`, `Colegios en la lista: ${CB.n(p.data.asignados)}`])).on('mouseleave', () => CB.hideTip(tip)));
+      .on('mousemove', (ev, p) => CB.showTip(el, tip, ev, [String(p.data.anio), `Alerta ${s.key.toLowerCase()}: ${CB.n1(p.data[s.key])}`, `Total esperado: ${CB.n1(p.data.esperados)}`, `Colegios en la lista: ${CB.n(p.data.asignados)}`])).on('mouseleave', () => CB.hideTip(tip)));
     svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'lbl').attr('text-anchor', 'middle').attr('x', (r) => x(r.anio) + x.bandwidth() / 2).attr('y', (r) => y(r.esperados) - 5).text((r) => CB.n1(r.esperados));
     const lg = document.createElement('div'); lg.className = 'cb-legend';
-    CB.NIV.forEach((n) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = CB.rcol(n); s.append(i, document.createTextNode('Riesgo ' + n.toLowerCase())); lg.appendChild(s); });
+    CB.NIV.forEach((n) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = CB.rcol(n); s.append(i, document.createTextNode('Alerta ' + n.toLowerCase())); lg.appendChild(s); });
     el.appendChild(lg);
   });
   dash.draw('heat', (el) => {
@@ -108,7 +108,7 @@
       .on('mousemove', (ev, r) => CB.showTip(el, tip, ev, [r.nombre, `${r.localidad}`, `Área del lote: ${CB.n(r.area_lote)} m² (${r.confianza_lote})`, `Matrícula 2025: ${CB.n(r.mat_2025)}`, `Prob. de cierre 2025-30: ${CB.pct(r.p_acum)}`]))
       .on('mouseleave', () => CB.hideTip(tip)).on('click', (ev, r) => CB.verFicha(r.codigo));
     const lg = document.createElement('div'); lg.className = 'cb-legend';
-    CB.NIV.forEach((n) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = CB.rcol(n); s.append(i, document.createTextNode('Riesgo ' + n.toLowerCase())); lg.appendChild(s); });
+    CB.NIV.forEach((n) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = CB.rcol(n); s.append(i, document.createTextNode('Alerta ' + n.toLowerCase())); lg.appendChild(s); });
     el.appendChild(lg);
   });
 

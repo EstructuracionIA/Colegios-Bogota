@@ -28,7 +28,7 @@
   sel('f_tam', 'tam', 'Todos los tamaños', () => CB.TAM);
   dash.draw('chips', (el) => {
     const p = CB.p(); el.replaceChildren();
-    [['loc', 'Localidad'], ['est', 'Estrato'], ['rie', 'Riesgo'], ['tam', 'Tamaño']].forEach(([k, lab]) => {
+    [['loc', 'Localidad'], ['est', 'Estrato'], ['rie', 'Alerta'], ['tam', 'Tamaño']].forEach(([k, lab]) => {
       if (!p[k]) return;
       const c = document.createElement('span'); c.className = 'cb-chip'; c.textContent = `${lab}: ${p[k]}`;
       const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Quitar filtro ' + lab); b.textContent = '×'; b.onclick = () => CB.setF(k, null);
