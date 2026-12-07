@@ -80,6 +80,7 @@
           </select>
           <label class="cb-note"><input type="checkbox" id="m-pts" checked> Mostrar colegios</label>
         </div>
+        <div class="cb-row" id="m-niv-row"><span class="cb-note">Ver en el mapa los colegios con alerta:</span><div class="cb-tabs" id="m-niv" data-draw="map_niv" data-source="colegios"></div><span class="cb-note" data-draw="map_cnt" data-source="colegios"></span></div>
         <div class="cb-grid w2">
           <div class="cb-card" id="c-mapa"><div class="cb-map" data-draw="mapa" data-source="localidades por_localidad colegios"></div></div>
           <div class="cb-card" id="c-tloc"><h3>Indicadores por localidad</h3><p class="cb-cap">Clic en una fila para filtrar. Clic en un encabezado para ordenar.</p>
@@ -166,6 +167,16 @@
         <div class="cb-grid w2">
           <div class="cb-card" id="c-bandas"><h3>Colegios por área del lote y % con cierre proyectado</h3><div class="cb-chart" data-draw="ch_bandas" data-source="bandas_area"></div></div>
           <div class="cb-card" id="c-conf"><h3>Confianza de la ubicación del lote</h3><div class="cb-hb" data-draw="hb_conf" data-source="confianza"></div><p class="cb-cap">Alta: dirección encontrada y lote con destino educativo. Media: dirección sin destino educativo o lote educativo ubicado por coordenadas. Baja: ubicado por coordenadas en un lote no educativo.</p></div>
+        </div>
+        <div class="cb-card" id="c-m2est">
+          <h3>Área del lote por estudiante matriculado (2025)</h3>
+          <p class="cb-cap">m² de lote por estudiante = área del lote / matrícula 2025. Haz clic en el encabezado de una columna para ordenar (de mayor a menor o al revés). Clic en una fila para ver la ficha. Se aplican los filtros de arriba.</p>
+          <div class="cb-row"><input type="search" class="cb-in" id="q-m2est" placeholder="Buscar colegio o código…" aria-label="Buscar colegio"></div>
+          <p class="cb-note" data-draw="n_m2est" data-source="colegios">—</p>
+          <div class="cb-tblwrap" style="max-height:560px"><table class="cb-tbl" data-source="colegios" data-row-key="codigo">
+            <thead><tr><th class="n" data-sort="rank">#</th><th data-field="nombre" data-sort="nombre">Colegio</th><th data-field="localidad" data-sort="localidad">Localidad</th><th class="n" data-field="mat_2025" data-sort="mat_2025">Matrícula 2025</th><th class="n" data-field="area_lote" data-sort="area_lote">Área del lote (m²)</th><th class="n" data-sort="m2_est">m² por estudiante ▼</th><th data-field="confianza_lote" data-sort="confianza_lote">Confianza del lote</th><th data-field="nivel_riesgo" data-sort="nivel_riesgo">Alerta</th></tr></thead>
+            <tbody data-draw="t_m2est"></tbody>
+          </table></div>
         </div>
         <div class="cb-card" id="c-scatter"><h3>Área del lote frente a matrícula 2025</h3><p class="cb-cap">Escalas logarítmicas. Color según el nivel de alerta. Clic en un punto para ver la ficha.</p><div class="cb-chart tall" data-draw="ch_scatter" data-source="colegios"></div></div>
       </section>

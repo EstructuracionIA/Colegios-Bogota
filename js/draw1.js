@@ -114,7 +114,7 @@
       .on('click', (ev, f) => { if (ev.defaultPrevented) return; const l = f.properties.localidad; CB.setF('loc', CB.p().loc === l ? null : l); });
     let pts = null;
     if (CB.state.mapPts) {
-      const rows = CB.filt(C.rows, p).filter((x) => x.lon != null && x.lat != null);
+      const rows = CB.filt(C.rows, p).filter((x) => x.lon != null && x.lat != null && CB.mapNivOn(x.nivel_riesgo));
       const rs = CB.rArea;
       pts = root.append('g').selectAll('circle').data(rows.sort((a, b) => (b.area_lote || 0) - (a.area_lote || 0))).join('circle')
         .attr('class', (x) => 'pt' + (p.col === x.codigo ? ' sel' : '')).attr('cx', (x) => proj([x.lon, x.lat])[0]).attr('cy', (x) => proj([x.lon, x.lat])[1]).attr('r', (x) => rs(x.lote_institucional ? 20000 : x.area_lote)).style('stroke-dasharray', (x) => (x.lote_institucional ? '2 2' : null)).style('stroke', (x) => (x.lote_institucional ? 'var(--color-fg)' : null))
@@ -203,6 +203,66 @@
       CB.td(tr, x.nombre); CB.td(tr, x.localidad); CB.td(tr, CB.n(pico), 1); CB.td(tr, CB.n(x.mat_2025), 1); CB.td(tr, CB.spct(x.caida_pico), 1, 'cb-bad');
       CB.td(tr, CB.spct(x.tend_anual), 1, x.tend_anual < 0 ? 'cb-bad' : null); CB.td(tr, x.anios_caida == null ? '—' : `${x.anios_caida} de 5`, 1);
       const ac = CB.td(tr, ''); const pill = document.createElement('span'); pill.className = 'cb-pill'; pill.textContent = x.nivel_riesgo; pill.title = x.motivo_alerta; pill.style.background = `color-mix(in srgb, ${CB.rcol(x.nivel_riesgo)} 28%, transparent)`; ac.appendChild(pill);
+      tr.onclick = () => CB.verFicha(x.codigo); tb.appendChild(tr);
+    });
+  });
+})();
+
+// ---------- filtro de alerta del mapa y tabla de m² por estudiante ----------
+(() => {
+  CB.state.mapNiv = new Set(CB.NIV);
+  CB.state.sort.colegiosm2_est = CB.state.sort.colegiosm2_est || { k: 'm2_est', desc: true };
+  CB.mapNivOn = (n) => CB.state.mapNiv.has(n);
+  const base = () => { const C = CB.get('colegios'); return C.st === 'ok' ? CB.filt(C.rows, CB.p()).filter((x) => x.lon != null && x.lat != null) : null; };
+  dash.draw('map_niv', (el) => {
+    const r = base(); el.replaceChildren(); if (!r) return;
+    const all = document.createElement('button'); all.type = 'button'; all.className = 'cb-btn' + (CB.state.mapNiv.size === CB.NIV.length ? ' is-on' : '');
+    all.textContent = `Todos (${CB.n(r.length)})`; all.dataset.niv = '*'; el.appendChild(all);
+    CB.NIV.forEach((n) => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.niv = n;
+      b.className = 'cb-btn' + (CB.state.mapNiv.has(n) && CB.state.mapNiv.size < CB.NIV.length ? ' is-on' : '');
+      const dot = document.createElement('span'); dot.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:${CB.rcol(n)}`;
+      b.append(dot, document.createTextNode(`${n} (${CB.n(r.filter((x) => x.nivel_riesgo === n).length)})`));
+      b.setAttribute('aria-pressed', CB.state.mapNiv.has(n) ? 'true' : 'false'); el.appendChild(b);
+    });
+  });
+  dash.draw('map_cnt', (el) => {
+    const r = base(); if (!r) return; const v = r.filter((x) => CB.mapNivOn(x.nivel_riesgo));
+    el.textContent = `Mostrando ${CB.n(v.length)} de ${CB.n(r.length)} colegios · ${CB.n(v.reduce((s, x) => s + (x.mat_2025 || 0), 0))} estudiantes`;
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('#m-niv [data-niv]'); if (!b) return;
+    const n = b.dataset.niv, S = CB.state.mapNiv;
+    if (n === '*') CB.NIV.forEach((x) => S.add(x));
+    else if (S.size === CB.NIV.length) { S.clear(); S.add(n); }
+    else if (S.has(n)) { S.delete(n); if (!S.size) CB.NIV.forEach((x) => S.add(x)); }
+    else S.add(n);
+    dash.draw('map_niv'); dash.draw('map_cnt'); dash.draw('mapa');
+  });
+  const filas = () => {
+    const C = CB.get('colegios'); if (C.st !== 'ok') return null;
+    const q = ((document.getElementById('q-m2est') || {}).value || '').trim().toUpperCase();
+    return CB.filt(C.rows, CB.p()).filter((x) => x.area_lote > 0 && x.mat_2025 > 0 && (!q || (x.nombre + ' ' + x.codigo).toUpperCase().includes(q)))
+      .map((x) => ({ ...x, m2_est: x.area_lote / x.mat_2025 }));
+  };
+  document.addEventListener('input', (e) => { if (e.target.id === 'q-m2est') { dash.draw('t_m2est'); dash.draw('n_m2est'); } });
+  dash.draw('n_m2est', (el) => {
+    const r = filas(); if (!r) return; const v = r.map((x) => x.m2_est).sort((a, b) => a - b);
+    const med = v.length ? v[Math.floor(v.length / 2)] : null;
+    el.textContent = `${CB.n(r.length)} colegios · mediana ${med == null ? '—' : med.toLocaleString('es-CO', { maximumFractionDigits: 1 })} m² por estudiante · ${CB.n(r.filter((x) => x.m2_est < 2).length)} con menos de 2 m² · ${CB.n(r.filter((x) => x.m2_est >= 50).length)} con 50 m² o más`;
+  });
+  dash.draw('t_m2est', (tb) => {
+    const r = filas(); tb.replaceChildren(); if (!r) return; const p = CB.p();
+    const ranked = r.slice().sort((a, b) => b.m2_est - a.m2_est).map((x, i) => ({ ...x, rank: i + 1 }));
+    const s = CB.state.sort.t_m2est || { k: 'm2_est', desc: true };
+    document.querySelectorAll('#c-m2est th[data-sort]').forEach((th) => { th.textContent = th.textContent.replace(/ [▲▼]$/, '') + (th.dataset.sort === s.k ? (s.desc ? ' ▼' : ' ▲') : ''); });
+    CB.sortRows('t_m2est', ranked, s).forEach((x) => {
+      const tr = document.createElement('tr'); tr.dataset.key = x.codigo; if (p.col === x.codigo) tr.className = 'sel';
+      CB.td(tr, CB.n(x.rank), 1); CB.td(tr, x.nombre + (x.lote_institucional ? ' ⓘ' : '')); CB.td(tr, x.localidad); CB.td(tr, CB.n(x.mat_2025), 1); CB.td(tr, CB.n(x.area_lote), 1);
+      CB.td(tr, x.m2_est.toLocaleString('es-CO', { maximumFractionDigits: x.m2_est < 1 ? 2 : x.m2_est < 10 ? 1 : 0 }), 1);
+      CB.td(tr, x.confianza_lote || '');
+      const ac = CB.td(tr, ''); const pill = document.createElement('span'); pill.className = 'cb-pill'; pill.textContent = x.nivel_riesgo; pill.style.background = `color-mix(in srgb, ${CB.rcol(x.nivel_riesgo)} 28%, transparent)`; ac.appendChild(pill);
+      if (x.lote_institucional) tr.title = 'Lote institucional compartido (más de 20 ha): el área no es solo la del colegio.';
       tr.onclick = () => CB.verFicha(x.codigo); tb.appendChild(tr);
     });
   });
