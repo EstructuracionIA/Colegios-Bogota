@@ -13,7 +13,7 @@ window.addEventListener('error',e=>ERR.push('win '+e.message));
 window.RUN=runAll;
 window.dashCargar=function(){
   return Promise.all(Object.entries(FILES).map(async([id,[f,t]])=>{
-    const r=await fetch(f); if(!r.ok) throw new Error('No se pudo cargar '+f);
+    const r=await fetch(f+'?v=20261207b'); if(!r.ok) throw new Error('No se pudo cargar '+f);
     const x=await r.text();
     raw[id]=t==='csv'?d3.csvParse(x,r=>{for(const k in r)if(r[k]==='')r[k]=null;return r}):JSON.parse(x)
   })).then(()=>{runAll();window.READY=1;document.getElementById('cargando')?.remove()})
