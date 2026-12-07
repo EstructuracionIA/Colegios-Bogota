@@ -192,10 +192,10 @@
   document.querySelectorAll('#q-cierres').forEach((i) => i.addEventListener('input', () => { CB.state.qCierres = i.value; dash.draw('t_cierres'); dash.draw('n_lista'); }));
   document.querySelectorAll('#q-ficha').forEach((i) => i.addEventListener('input', () => { CB.state.qFicha = i.value; dash.draw('ficha_res'); }));
   document.querySelectorAll('th[data-sort]').forEach((th) => th.addEventListener('click', () => {
-    const tb = th.closest('table'); const k = th.dataset.sort; const cur = CB.state.sort[tb.dataset.source + k];
-    const body = tb.querySelector('tbody[data-draw]');
-    CB.state.sort[body ? body.dataset.draw : ''] = { k, desc: cur ? !cur.desc : !['localidad', 'nombre', 'anio_cierre', 'orden_riesgo'].includes(k) };
-    CB.state.sort[tb.dataset.source + k] = CB.state.sort[body ? body.dataset.draw : ''];
+    const tb = th.closest('table'); const k = th.dataset.sort;
+    const body = tb.querySelector('tbody[data-draw]'); const id = body ? body.dataset.draw : '';
+    const cur = CB.state.sort[id];
+    CB.state.sort[id] = { k, desc: cur && cur.k === k ? !cur.desc : !['localidad', 'nombre', 'anio_cierre', 'orden_riesgo', 'rank', 'confianza_lote', 'nivel_riesgo'].includes(k) };
     if (body) dash.draw(body.dataset.draw);
   }));
   dash.onData(() => {

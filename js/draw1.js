@@ -211,7 +211,7 @@
 // ---------- filtro de alerta del mapa y tabla de m² por estudiante ----------
 (() => {
   CB.state.mapNiv = new Set(CB.NIV);
-  CB.state.sort.colegiosm2_est = CB.state.sort.colegiosm2_est || { k: 'm2_est', desc: true };
+  CB.state.sort.t_m2est = CB.state.sort.t_m2est || { k: 'm2_est', desc: true };
   CB.mapNivOn = (n) => CB.state.mapNiv.has(n);
   const base = () => { const C = CB.get('colegios'); return C.st === 'ok' ? CB.filt(C.rows, CB.p()).filter((x) => x.lon != null && x.lat != null) : null; };
   dash.draw('map_niv', (el) => {

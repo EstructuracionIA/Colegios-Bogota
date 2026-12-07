@@ -55,7 +55,8 @@
   const lista = () => {
     const c = CB.get('colegios'); if (c.st !== 'ok') return null;
     const q = CB.state.qCierres.trim().toLowerCase(); const a = CB.state.anio;
-    return CB.filt(c.rows, CB.p()).filter((x) => (a === 'todos' ? true : a ? x.anio_cierre === a : x.anio_cierre !== 'Sigue abierto') && (!q || x.nombre.toLowerCase().includes(q) || x.codigo.includes(q)));
+    return CB.filt(c.rows, CB.p()).filter((x) => (a === 'todos' ? true : a ? x.anio_cierre === a : x.anio_cierre !== 'Sigue abierto') && (!q || x.nombre.toLowerCase().includes(q) || x.codigo.includes(q)))
+      .map((x) => ({ ...x, m2_est: x.area_lote > 0 && x.mat_2025 > 0 ? x.area_lote / x.mat_2025 : null }));
   };
   dash.draw('n_lista', (el) => { const r = lista(); if (!r) { el.textContent = '—'; return; } el.textContent = `${CB.n(r.length)} colegios. Clic en una fila para ver la ficha completa.`; });
   dash.draw('t_cierres', (tb) => {
@@ -66,7 +67,7 @@
       CB.td(tr, CB.spct(x.var_2a), 1, x.var_2a < 0 ? 'cb-bad' : null);
       const pc = CB.td(tr, CB.pct(x.p_acum), 1); pc.style.color = x.nivel_riesgo === 'Muy alto' ? 'var(--color-bad)' : null;
       const ac = CB.td(tr, ''); const pill = document.createElement('span'); pill.className = 'cb-pill'; pill.textContent = x.anio_cierre; pill.style.background = x.anio_cierre === 'Sigue abierto' ? 'color-mix(in srgb, var(--color-ok) 18%, transparent)' : `color-mix(in srgb, ${CB.rcol(x.nivel_riesgo)} 28%, transparent)`; ac.appendChild(pill);
-      CB.td(tr, x.area_lote ? CB.n(x.area_lote) : '—', 1); CB.td(tr, x.alerta ? '⚠ Verificar dato' : '');
+      CB.td(tr, x.area_lote ? CB.n(x.area_lote) : '—', 1); CB.td(tr, x.m2_est == null ? '—' : x.m2_est.toLocaleString('es-CO', { maximumFractionDigits: x.m2_est < 1 ? 2 : x.m2_est < 10 ? 1 : 0 }), 1); CB.td(tr, x.alerta ? '⚠ Verificar dato' : '');
       tr.onclick = () => CB.verFicha(x.codigo); tb.appendChild(tr);
     });
   });
